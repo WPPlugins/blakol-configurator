@@ -1,0 +1,9 @@
+/**
+ * Pulls in DataViews' own stylesheet for the FORM list table.
+ *
+ * A CSS `@import` is used because the package declares `sideEffects: false`,
+ * so webpack drops a JS import of the stylesheet. Loaded before
+ * `builder.css` so the overrides there win.
+ */
+
+@import "@wordpress/dataviews/build-style/style.css";

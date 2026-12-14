@@ -1,0 +1,76 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   A data table's answers, read back as a table (`answerTable.js`).
+
+   Built into two stylesheets: `layout` (the product page, through
+   `layout.js`) and `cart-view` (the cart and checkout details, through
+   `cartView.js`).
+
+   Text rules are set here rather than inherited: the cart's value column
+   lets words break anywhere, which would squeeze numbers to one character
+   per line.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* `width: 0` + `min-width: 100%` fills the parent but asks a content-sized
+   parent for no width, so a wide table cannot stretch the cart line. */
+.blakol-cfw-answer-table-scroll {
+	width: 0;
+	min-width: 100%;
+	max-width: 100%;
+	margin-top: 4px;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+/* `fit-content` + `min-width: 100%`: always the full width, long text wraps
+   first, and only a table that cannot fit even then scrolls. */
+.blakol-cfw-answer-table {
+	display: grid;
+	grid-template-columns:
+		max-content
+		repeat(var(--blakol-cfw-answer-table-cols, 3), minmax(min-content, 1fr));
+	box-sizing: border-box;
+	width: fit-content;
+	min-width: 100%;
+	overflow: hidden;
+	border: 1px solid var(--blakol-cfw-summary-line, #e2e5e9);
+	border-radius: 8px;
+	color: var(--blakol-cfw-summary-ink, #1a1a1a);
+	font-weight: 400;
+	line-height: 1.35;
+	word-break: normal;
+	overflow-wrap: normal;
+}
+
+/* The cells sit directly on the grid, so a column lines up from row to row. */
+.blakol-cfw-answer-table__row {
+	display: contents;
+}
+
+.blakol-cfw-answer-table__cell {
+	padding: 6px 10px;
+	border-top: 1px solid var(--blakol-cfw-summary-line, #e2e5e9);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}
+
+.blakol-cfw-answer-table__cell--corner,
+.blakol-cfw-answer-table__cell--column {
+	border-top: 0;
+}
+
+.blakol-cfw-answer-table__cell--column {
+	color: var(--blakol-cfw-summary-muted, #5b6b7b);
+	font-size: 0.85em;
+}
+
+.blakol-cfw-answer-table__cell--row {
+	color: var(--blakol-cfw-summary-muted, #5b6b7b);
+	text-align: start;
+	white-space: nowrap;
+}
+
+.blakol-cfw-answer-table__cell--empty {
+	color: var(--blakol-cfw-summary-muted, #5b6b7b);
+	font-weight: 400;
+}

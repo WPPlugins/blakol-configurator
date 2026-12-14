@@ -1,0 +1,1266 @@
+/**
+ * Builder styles (`builder/index.tsx`): the field and step modals, the
+ * Fields & Steps accordion, the FORM list and the FORM editor.
+ */
+
+/* ------------------------------------------------------------------ *
+ * Shared modals (field / step) — wide.
+ * ------------------------------------------------------------------ */
+.blakol-cfw-modal.components-modal__frame {
+	max-width: 720px;
+	width: 90vw;
+}
+
+.blakol-cfw-modal--step.components-modal__frame {
+	max-width: 540px;
+}
+
+
+
+.blakol-cfw-modal__body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.blakol-cfw-modal__actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 8px;
+	padding-top: 12px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.blakol-cfw-modal__actions .is-destructive {
+	margin-inline-start: auto;
+}
+
+/* A sticky footer pins to the content box of its scroll container, and WP
+   pads that container by 24px at the bottom, which leaves a strip content
+   scrolls through. Our modals drop that padding and the footer carries the
+   spacing itself. */
+.blakol-cfw-modal .components-modal__content {
+	padding-bottom: 0;
+}
+
+
+
+/* OK / Cancel footer, sticky so the buttons stay reachable in a tall Field
+   editor. */
+.blakol-cfw-modal__footer {
+	position: sticky;
+	bottom: 0;
+	z-index: 1;
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+	padding: 12px 0 16px;
+	background: #fff;
+	border-top: 1px solid #e0e0e0;
+}
+
+/* Inside the Field modal, FieldConfigPanel's own header (close button and
+   "Field settings" label) repeats the modal's, so it is hidden. */
+.blakol-cfw-modal .blakol-cfw-fieldcfg__head {
+	display: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Fields & Steps accordion (panel only).
+ * ------------------------------------------------------------------ */
+.blakol-cfw-fsa__toolbar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.blakol-cfw-fsa__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.blakol-cfw-fsa__section {
+	position: relative; /* anchors the step insertion line below */
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	margin-bottom: 10px;
+	background: #fff;
+}
+
+/* A dragged step: the original is dimmed, and a line in the gap before or
+   after the step under the cursor (upper half before, lower half after)
+   shows where it will land, as for a dragged field. */
+.blakol-cfw-fsa__section.is-step-dragging {
+	opacity: 0.4;
+	border-style: dashed;
+}
+
+.blakol-cfw-fsa__section.is-drop-before::before,
+.blakol-cfw-fsa__section.is-drop-after::after {
+	content: "";
+	position: absolute;
+	inset-inline: -1px;
+	height: 4px;
+	border-radius: 2px;
+	background: #2271b1;
+	pointer-events: none;
+}
+
+.blakol-cfw-fsa__section.is-drop-before::before {
+	top: -8px;
+}
+
+.blakol-cfw-fsa__section.is-drop-after::after {
+	bottom: -8px;
+}
+
+.blakol-cfw-fsa__section-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+}
+
+.blakol-cfw-fsa__toggle {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 1;
+	min-width: 0;
+	background: none;
+	border: 0;
+	padding: 4px;
+	cursor: pointer;
+	text-align: start;
+	font: inherit;
+}
+
+.blakol-cfw-fsa__chevron {
+	color: #646970;
+	font-size: 11px;
+	width: 12px;
+	flex: 0 0 auto;
+}
+
+.blakol-cfw-fsa__section-title {
+	font-weight: 600;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.blakol-cfw-fsa__count {
+	color: #646970;
+	font-size: 12px;
+}
+
+/* Where the step order is set elsewhere, there is no reorder handle. */
+.blakol-cfw-fsa__drag--off {
+	display: none;
+}
+
+/* What a field costs, on its row. Like a badge but smaller; it never wraps
+   and shrinks before the field's name does. */
+.blakol-cfw-price-pill {
+	display: inline-block;
+	flex: 0 1 auto;
+	max-width: 100%;
+	margin-inline-start: 8px;
+	padding: 0 7px;
+	overflow: hidden;
+	border: 1px solid #c7d7ee;
+	border-radius: 999px;
+	background: #f0f6fc;
+	color: #2271b1;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	text-overflow: ellipsis;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+
+
+/* The round "IF" mark beside the type of a field with a show/hide rule
+   (`ConditionBadge.tsx`). Its colors are `--blakol-cfw-*` tokens with
+   defaults, so a wrapper can restyle it. */
+.blakol-cfw-if-badge {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-width: 16px;
+	height: 16px;
+	margin-inline-start: 6px;
+	padding: 0 3px;
+	border-radius: 999px;
+	background: var(--blakol-cfw-if-badge-bg, #b45309);
+	color: var(--blakol-cfw-if-badge-fg, #fff);
+	font-size: 9px;
+	font-weight: 700;
+	line-height: 1;
+	vertical-align: middle;
+	white-space: nowrap;
+	cursor: help;
+}
+
+
+
+/* Marks the step the FORM starts at, when it is not the first. */
+
+.blakol-cfw-fsa__entry-badge {
+	flex: 0 0 auto;
+	margin-inline-start: 8px;
+	padding: 1px 8px;
+	border: 1px solid #c7d7ee;
+	border-radius: 999px;
+	background: #f0f6fc;
+	color: #2271b1;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.blakol-cfw-fsa__drag {
+	cursor: grab;
+	color: #949494;
+	padding: 0 4px;
+	user-select: none;
+}
+
+.blakol-cfw-fsa__section-body {
+	padding: 0 10px 12px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.blakol-cfw-fsa__section-body.is-drag-active {
+	background: #f6f7f7;
+}
+
+.blakol-cfw-fsa__fields {
+	margin: 8px 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.blakol-cfw-fsa__empty {
+	color: #646970;
+	font-size: 12px;
+	font-style: italic;
+	padding: 8px 0;
+}
+
+.blakol-cfw-fsa__field {
+	position: relative; /* anchors the insertion line below */
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	border: 1px solid #e0e0e0;
+	border-radius: 3px;
+	padding: 4px 8px;
+	background: #fff;
+}
+
+.blakol-cfw-fsa__field.is-dragging {
+	opacity: 0.4;
+	border-style: dashed;
+}
+
+/* Where a dragged field will land: a line in the gap before or after the
+   row under the cursor (upper half before, lower half after), centered in
+   the list's 6px gap. */
+.blakol-cfw-fsa__field.is-drop-before::before,
+.blakol-cfw-fsa__field.is-drop-after::after {
+	content: "";
+	position: absolute;
+	inset-inline: -1px;
+	height: 3px;
+	border-radius: 2px;
+	background: #2271b1;
+	pointer-events: none;
+}
+
+.blakol-cfw-fsa__field.is-drop-before::before {
+	top: -6px;
+}
+
+.blakol-cfw-fsa__field.is-drop-after::after {
+	bottom: -6px;
+}
+
+/* A group's fields, nested and read-only under its row. */
+.blakol-cfw-fsa__section-kids {
+	list-style: none;
+	margin: -2px 0 4px;
+	padding: 0 0 0 22px;
+}
+
+.blakol-cfw-fsa__child-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.blakol-cfw-fsa__child {
+	border-left: 2px solid #d9d2f5;
+	padding-left: 6px;
+}
+
+.blakol-cfw-fsa__section-kids .blakol-cfw-fsa__section-empty {
+	color: #646970;
+	font-size: 12px;
+	font-style: italic;
+	padding-left: 6px;
+}
+
+.blakol-cfw-fsa__field-handle {
+	cursor: grab;
+	color: #949494;
+	user-select: none;
+}
+
+.blakol-cfw-fsa__field-main {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	flex: 1;
+	min-width: 0;
+	background: none;
+	border: 0;
+	padding: 4px;
+	cursor: pointer;
+	text-align: start;
+	font: inherit;
+}
+
+.blakol-cfw-fsa__field-label {
+	font-weight: 500;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 100%;
+}
+
+.blakol-cfw-fsa__field-meta {
+	color: #646970;
+	font-size: 11px;
+}
+
+.blakol-cfw-fsa__field-actions {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+
+	/* Shown on row hover or focus. `opacity` rather than `visibility`
+	   keeps the buttons reachable with Tab. */
+	opacity: 0;
+	transition: opacity 0.1s ease;
+}
+
+.blakol-cfw-fsa__add {
+	margin-top: 4px;
+}
+
+
+
+/* ------------------------------------------------------------------ *
+ * Hover and drag states.
+ * ------------------------------------------------------------------ */
+
+/* Show the row actions on row hover or keyboard focus. */
+.blakol-cfw-fsa__field:hover .blakol-cfw-fsa__field-actions,
+.blakol-cfw-fsa__field:focus-within .blakol-cfw-fsa__field-actions {
+	opacity: 1;
+}
+
+/* Hover tints for rows + section headers. */
+.blakol-cfw-fsa__field:hover {
+	border-color: #c3c4c7;
+	background: #fbfbfc;
+}
+
+.blakol-cfw-fsa__section-head:hover {
+	background: #fbfbfc;
+}
+
+/* A section under an active field drag lights up (and auto-expands). */
+.blakol-cfw-fsa__section.is-field-over {
+	outline: 2px dashed #2271b1;
+	outline-offset: 1px;
+}
+
+.blakol-cfw-fsa__section.is-field-over > .blakol-cfw-fsa__section-head {
+	background: #f0f6fc;
+}
+
+/* ------------------------------------------------------------------ *
+ * Option boxes (OptionsEditor): one box
+ * per option with a top bar (drag handle, remove), the label and value
+ * inputs and the option's price controls.
+ * ------------------------------------------------------------------ */
+.blakol-cfw-options__row {
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+	padding: 10px 12px 12px;
+	margin: 8px 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.blakol-cfw-options__row.is-dragging {
+	opacity: 0.5;
+}
+
+
+
+.blakol-cfw-options__row.is-drop-target {
+	border-color: #2271b1;
+	outline: 1px dashed #2271b1;
+	outline-offset: 1px;
+}
+
+.blakol-cfw-options__row-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin: -4px -6px 0 0;
+	color: #646970;
+}
+
+.blakol-cfw-options__handle {
+	cursor: grab;
+	user-select: none;
+
+	/* Keeps the remove button and "Default" marker together on the
+	   right of the top bar. */
+	margin-right: auto;
+}
+
+/* Per-option "Default" (preselected) marker in the option box's top bar. */
+.blakol-cfw-options__default {
+	flex: 0 0 auto;
+}
+
+/* The multi-select variant is a CheckboxControl; without its top margin it
+   lines up with the remove button. */
+.blakol-cfw-options__default.components-checkbox-control {
+	margin: 0;
+}
+
+
+
+/* ------------------------------------------------------------------ *
+ * Conditional-logic rule rows.
+ *
+ * A rule's controls (source, attribute, operator, value) sit on one row and
+ * wrap when the modal is narrow.
+ * ------------------------------------------------------------------ */
+.blakol-cfw-conditions__rule {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+	padding: 10px;
+	background: #f6f7f7;
+	border: 1px solid #e0e0e0;
+	border-radius: 6px;
+}
+
+/* Controls share the row and may shrink; `min-width: 0` lets a flex item
+   narrow past its content width. */
+.blakol-cfw-conditions__rule > * {
+	flex: 1 1 150px;
+	min-width: 0;
+}
+
+/* The remove button keeps its natural size, pinned to the end. */
+.blakol-cfw-conditions__rule > .components-button {
+	flex: 0 0 auto;
+	margin-inline-start: auto;
+}
+
+
+
+.blakol-cfw-conditions__hint {
+	margin: 0 0 8px;
+	color: #646970;
+	font-size: 12px;
+	font-style: italic;
+}
+
+/* What is wrong with a rule's field and how to fix it, under the rule; the
+   FORM does not save while it shows. */
+.blakol-cfw-conditions__problem {
+	margin: 4px 0 8px;
+	padding: 8px 12px;
+	color: #1e1e1e;
+	font-size: 12px;
+	line-height: 1.5;
+	background: #fcf0f1;
+	border-left: 4px solid #d63638;
+}
+
+
+
+/* ------------------------------------------------------------------ *
+ * FORM list (landing screen), in the Settings panel's card look.
+ * DataViews' own stylesheet handles the table; these rules add the
+ * toolbar, the status line and the card around the table. Scoped under
+ * `.blakol-cfw-admin__shell`.
+ * ------------------------------------------------------------------ */
+
+.blakol-cfw-admin__shell {
+	max-width: 1100px;
+}
+
+/* CTA toolbar (Create / Start from template / Import). */
+.blakol-cfw-list-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 16px;
+}
+
+/* The DataViews table as a card. DataViews' `height: 100%`, meant for
+   site-editor panes, is undone here. */
+.blakol-cfw-admin__shell .dataviews-wrapper {
+	height: auto;
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* Header band: a light fill and heavier text. Row hover comes from
+   DataViews. */
+.blakol-cfw-admin__shell .dataviews-view-table thead th {
+	background: #f6f7f7;
+	border-bottom: 1px solid #dcdcde;
+	font-weight: 600;
+}
+
+.blakol-cfw-admin__shell .dataviews-view-table-header-button {
+	font-weight: 600;
+}
+
+/* Empty state (no FORMs yet) — a centered card with roomy actions. */
+.blakol-cfw-empty-state {
+	max-width: 560px;
+	margin: 24px auto;
+	padding: 32px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	text-align: center;
+}
+
+.blakol-cfw-empty-state h2 {
+	margin-top: 0;
+}
+
+.blakol-cfw-empty-state .components-button {
+	margin: 4px;
+}
+
+/* The static list of what Pro adds, under the FORM list. Quiet on purpose. */
+.blakol-cfw-coming-in-pro {
+	max-width: 640px;
+	margin: 24px 0 0;
+	color: #50575e;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.blakol-cfw-coming-in-pro__title {
+	margin: 0 0 4px;
+	font-size: 14px;
+	color: #1e1e1e;
+}
+
+.blakol-cfw-coming-in-pro__note {
+	margin: 0 0 4px;
+}
+
+.blakol-cfw-coming-in-pro__list {
+	margin: 0 0 0 18px;
+	list-style: disc;
+}
+
+/* ------------------------------------------------------------------ *
+ * FORM editor (Panel view), in the look of the global Options Panel
+ * (`settings/settings.css`): cards, a clear tab bar, one setting per row,
+ * sentence-case labels and muted help.
+ *
+ * Same WP admin palette as that sheet (#1e1e1e text, #50575e / #646970
+ * muted, #dcdcde / #f0f0f1 / #e0e0e0 borders, #2271b1 primary, #f6f7f7
+ * bands). Muted text is #646970, never #757575, which has too little
+ * contrast (4.0:1) on the light bands.
+ *
+ * Rules for every `.blakol-cfw-edit__tabs` key off that class alone; the
+ * page's card and tab band key off `.blakol-cfw-edit .blakol-cfw-edit__tabs`,
+ * so tabs placed elsewhere, such as in a modal, get no card.
+ * ------------------------------------------------------------------ */
+
+.blakol-cfw-edit {
+	max-width: 1100px;
+	margin: 16px 0 40px;
+	color: #1e1e1e;
+}
+
+/* Save / conflict notices between the top bar and the header card. */
+.blakol-cfw-edit > .components-notice {
+	margin: 0 0 16px;
+	border-radius: 6px;
+}
+
+/* --- Top action bar -------------------------------------------------- *
+ * Back and Save, in a card pinned to the top so Save
+ * stays reachable. `top` clears the admin bar, which WP fixes at 32px on
+ * desktop and 46px on tablet, and does not fix under 600px.
+ */
+.blakol-cfw-edit__topbar {
+	position: sticky;
+	top: 32px;
+	z-index: 10;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 16px;
+	padding: 10px 14px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+@media screen and (max-width: 782px) {
+
+	.blakol-cfw-edit__topbar {
+		top: 46px;
+	}
+}
+
+@media screen and (max-width: 600px) {
+
+	.blakol-cfw-edit__topbar {
+		position: static;
+	}
+}
+
+.blakol-cfw-edit__topbar-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+
+	/* Push the action cluster away from the "← Back to FORMs" button. */
+	margin-inline-start: auto;
+}
+
+.blakol-cfw-edit__topbar .components-button.is-primary {
+	min-height: 36px;
+	padding: 0 20px;
+	font-weight: 600;
+}
+
+/* Unsaved-changes marker: a small amber pill. */
+.blakol-cfw-edit__dirty-hint {
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: #fcf9e8;
+	color: #7a5c00;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+/* --- Header card (name / slug / status / mode / multistep) ------------ */
+
+.blakol-cfw-edit__header {
+	margin: 0 0 16px;
+	padding: 20px 24px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.blakol-cfw-edit__name-row {
+	display: flex;
+	align-items: flex-end;
+	gap: 12px;
+}
+
+.blakol-cfw-edit__name-row > .components-base-control {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+/* The FORM name is the screen's title, so it gets title weight. */
+.blakol-cfw-edit__name-row .components-text-control__input {
+	height: 44px;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+/* The four secondary controls side by side, in one column on narrow
+   screens. */
+.blakol-cfw-edit__meta-row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	align-items: start;
+	gap: 18px 20px;
+	margin-top: 20px;
+	padding-top: 20px;
+	border-top: 1px solid #f0f0f1;
+}
+
+/* --- Status badge (shared with the FORM list) ------------------------- */
+
+.blakol-cfw-status-badge {
+	display: inline-block;
+	flex: 0 0 auto;
+
+	/* Centers the badge on the 44px name input beside it in the header
+	   card, whose row aligns on `flex-end`. Zeroed in the FORM list. */
+	margin-bottom: 10px;
+	padding: 3px 10px;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+
+.blakol-cfw-status-badge--active {
+	background: #edfaef;
+	border-color: #b8e0c2;
+	color: #0a5c26;
+}
+
+.blakol-cfw-status-badge--draft {
+	background: #f6f7f7;
+	border-color: #dcdcde;
+	color: #50575e;
+}
+
+.blakol-cfw-status-badge--archived {
+	background: #fcf0f1;
+	border-color: #f0c3c5;
+	color: #8a2424;
+}
+
+/* In the FORM list's table cells the header card's offset would misalign
+   the badge. */
+.blakol-cfw-admin__shell .blakol-cfw-status-badge {
+	margin-bottom: 0;
+}
+
+/* --- Body layout (tabs card + optional preview column) ---------------- */
+
+.blakol-cfw-edit__body {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+}
+
+.blakol-cfw-edit__main {
+	flex: 1;
+	min-width: 0;
+}
+
+/* The pane sets its own width (see `previewWidth.ts`), so this column sizes
+   to its child. */
+.blakol-cfw-edit__preview-col {
+	position: sticky;
+
+	/* Clears the sticky top bar (32px offset + ~58px tall + 16px gap). */
+	top: 106px;
+	flex: 0 0 auto;
+	max-width: 70%;
+}
+
+/* --- Tabs card ------------------------------------------------------- */
+
+.blakol-cfw-edit .blakol-cfw-edit__tabs {
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.blakol-cfw-edit__tabs .components-tab-panel__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	padding: 8px 10px 0;
+}
+
+/* On the page the tab band is the card's top edge. */
+.blakol-cfw-edit .blakol-cfw-edit__tabs .components-tab-panel__tabs {
+	background: #f6f7f7;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.blakol-cfw-edit__tabs .components-tab-panel__tabs-item {
+	position: relative;
+	height: auto;
+	margin: 0;
+	padding: 12px 16px;
+	border: 0;
+	border-radius: 7px 7px 0 0;
+	background: transparent;
+	box-shadow: none;
+	color: #50575e;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.2;
+	cursor: pointer;
+	transition:
+		background 0.12s ease,
+		color 0.12s ease,
+		box-shadow 0.12s ease;
+}
+
+/* Neutralise the stock active underline; a stronger one is drawn below. */
+.blakol-cfw-edit__tabs .components-tab-panel__tabs-item::after {
+	display: none;
+}
+
+.blakol-cfw-edit__tabs .components-tab-panel__tabs-item:hover {
+	background: #eceff1;
+	color: #1e1e1e;
+}
+
+.blakol-cfw-edit__tabs .components-tab-panel__tabs-item.is-active {
+	background: #fff;
+	box-shadow: inset 0 -3px 0 #2271b1;
+	color: #2271b1;
+	font-weight: 600;
+}
+
+.blakol-cfw-edit__tabs .components-tab-panel__tabs-item:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: -2px;
+}
+
+/* --- Tab body -------------------------------------------------------- */
+
+.blakol-cfw-edit__tab-body {
+	min-height: 260px;
+	padding: 4px 24px 24px;
+}
+
+/* --- Controls: labels + help ----------------------------------------- *
+ * Sentence-case labels and plain help text instead of WP's small
+ * uppercase labels and italic help.
+ */
+.blakol-cfw-edit .components-base-control__label,
+.blakol-cfw-edit .components-toggle-control__label,
+.blakol-cfw-edit__tabs .components-base-control__label,
+.blakol-cfw-edit__tabs .components-toggle-control__label {
+	display: block;
+	margin-bottom: 6px;
+	color: #1e1e1e;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.blakol-cfw-edit .components-base-control__help,
+.blakol-cfw-edit .components-toggle-control__help,
+.blakol-cfw-edit__tabs .components-base-control__help,
+.blakol-cfw-edit__tabs .components-toggle-control__help {
+	margin-top: 8px;
+	margin-bottom: 0;
+	color: #646970;
+	font-size: 12.5px;
+	font-style: normal;
+	line-height: 1.5;
+}
+
+/* Keep the switch top-aligned with a multi-line label. */
+.blakol-cfw-edit .components-toggle-control .components-flex,
+.blakol-cfw-edit__tabs .components-toggle-control .components-flex {
+	align-items: flex-start;
+}
+
+/* --- Settings tab: one setting per separated row --------------------- *
+ * `FormSettingsTab` wraps each control in `.blakol-cfw-settings`. Keyed off
+ * that class rather than `__tab-body > *`, so the Fields & Steps accordion
+ * keeps its own layout.
+ */
+.blakol-cfw-settings {
+	margin: 0;
+	padding: 20px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.blakol-cfw-settings:last-child {
+	border-bottom: 0;
+}
+
+
+
+/* --- Assignments tab -------------------------------------------------- */
+
+.blakol-cfw-assignments__intro {
+	margin: 16px 0 0;
+	max-width: 72ch;
+	color: #646970;
+	font-size: 13.5px;
+	line-height: 1.6;
+}
+
+.blakol-cfw-assignments h3 {
+	margin: 28px 0 10px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid #f0f0f1;
+	color: #1e1e1e;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* WP's `widefat` table in the FORM list's colors. No radius, because
+   `widefat` collapses its borders, which paint over rounded corners. */
+.blakol-cfw-assignments__table.widefat {
+	border: 1px solid #dcdcde;
+	box-shadow: none;
+}
+
+.blakol-cfw-assignments__table.widefat thead th {
+	background: #f6f7f7;
+	border-bottom: 1px solid #dcdcde;
+	color: #1e1e1e;
+	font-weight: 600;
+}
+
+.blakol-cfw-assignments__table.widefat thead th,
+.blakol-cfw-assignments__table.widefat tbody td {
+	padding: 10px 12px;
+}
+
+.blakol-cfw-assignments__hint,
+.blakol-cfw-assignments__dup-hint {
+	margin: 8px 0 0;
+	color: #646970;
+	font-size: 12.5px;
+	line-height: 1.5;
+}
+
+.blakol-cfw-assignments__dup-hint {
+	color: #b32d2e;
+}
+
+/* The "add a rule" form: a light panel with its controls in a grid. */
+.blakol-cfw-assignments__add-rule {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	align-items: start;
+	gap: 16px 16px;
+	margin: 16px 0 0;
+	padding: 16px;
+	background: #f6f7f7;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+}
+
+/* The submit button and its duplicate warning get full rows, so they never
+   sit misaligned beside a labelled control. */
+.blakol-cfw-assignments__add-rule > .components-button,
+.blakol-cfw-assignments__add-rule > .blakol-cfw-assignments__dup-hint {
+	grid-column: 1 / -1;
+	justify-self: start;
+}
+
+.blakol-cfw-assignments__count {
+	margin: 16px 0 0;
+	color: #1e1e1e;
+	font-size: 13px;
+}
+
+/* Conflict preview: informational, so amber rather than red. */
+.blakol-cfw-assignments__conflicts {
+	margin: 12px 0 0;
+	padding: 14px 16px;
+	background: #fcf9e8;
+	border: 1px solid #f0e2a8;
+	border-radius: 8px;
+	color: #50575e;
+	font-size: 12.5px;
+	line-height: 1.6;
+}
+
+.blakol-cfw-assignments__conflicts > p {
+	margin: 0 0 6px;
+}
+
+.blakol-cfw-assignments__conflicts ul {
+	margin: 0;
+	padding-inline-start: 18px;
+	list-style: disc;
+}
+
+
+
+/* --- Loading state ----------------------------------------------------- */
+
+.blakol-cfw-loading {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 32px 4px;
+	color: #50575e;
+}
+
+.blakol-cfw-loading p {
+	margin: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Field and step modals, in the Options Panel's look.
+ *
+ * These modals render in a portal at the document root, outside
+ * `.blakol-cfw-edit`, so the FORM-editor rules do not reach them. Same
+ * palette and spacing as `settings/settings.css`.
+ *
+ * At the end of the file so the `> *` row rule comes after the other
+ * `> *` rules (stylelint no-descending-specificity).
+ * ------------------------------------------------------------------ */
+
+.blakol-cfw-modal .components-base-control__label,
+.blakol-cfw-modal .components-toggle-control__label {
+	display: block;
+	margin-bottom: 6px;
+	color: #1e1e1e;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.blakol-cfw-modal .components-base-control__help,
+.blakol-cfw-modal .components-toggle-control__help {
+	margin-top: 8px;
+	margin-bottom: 0;
+	color: #646970;
+	font-size: 12.5px;
+	font-style: normal;
+	line-height: 1.5;
+}
+
+/* Keep the switch top-aligned with a multi-line label; some of these
+   toggles have a paragraph of help. */
+.blakol-cfw-modal .components-toggle-control .components-flex {
+	align-items: flex-start;
+}
+
+/* One control per row with a hairline between. The controls use
+   `__nextHasNoMarginBottom`, so this padding spaces them. */
+.blakol-cfw-fieldcfg > * {
+	margin: 0;
+	padding: 16px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.blakol-cfw-fieldcfg > *:last-child {
+	border-bottom: 0;
+}
+
+/* A notice is a box, not a control: it keeps its own padding and border
+   instead of the row rule's. On WordPress versions whose notice has no such
+   variable the border line is dropped (they draw only a left stripe). */
+.blakol-cfw-fieldcfg > .components-notice {
+	margin: 16px 0 0;
+	padding: 12px;
+	border-bottom: 1px solid var(--wp-components-notice-border-color);
+}
+
+/* Multi-column rows: min/max/step, width pairs, option grids. */
+.blakol-cfw-fieldcfg__row2,
+.blakol-cfw-fieldcfg__row3 {
+	display: grid;
+	align-items: start;
+	gap: 16px;
+}
+
+.blakol-cfw-fieldcfg__row2 {
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.blakol-cfw-fieldcfg__row3 {
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+/* --- The `html` field's content editor ------------------------------
+   The classic editor is mounted from JS onto our own textarea, which lacks
+   the `wp-editor-area` class that `wp_editor()` adds and that WordPress
+   sizes the editor by. These rules set the width directly instead of
+   borrowing that class. */
+.blakol-cfw-html-editor {
+	display: block;
+	width: 100%;
+}
+
+.blakol-cfw-html-editor .wp-editor-wrap,
+.blakol-cfw-html-editor .wp-editor-container {
+	width: 100%;
+
+	/* A flex/grid ancestor would otherwise let the wrap shrink to the
+	   textarea's intrinsic size and undo the width below. */
+	min-width: 0;
+}
+
+.blakol-cfw-html-editor__textarea {
+	box-sizing: border-box;
+	width: 100%;
+
+	/* The Code tab shows markup in a code font, as WordPress' own
+	   editor area does. */
+	font-family: Consolas, Monaco, monospace;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.blakol-cfw-html-editor__label {
+	display: block;
+	margin-bottom: 6px;
+	color: #1e1e1e;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.blakol-cfw-html-editor__help {
+	margin: 8px 0 0;
+	color: #646970;
+	font-size: 12.5px;
+	line-height: 1.5;
+}
+
+.blakol-cfw-fieldcfg__hint {
+	margin: 0;
+	color: #646970;
+	font-size: 12.5px;
+	line-height: 1.5;
+}
+
+.blakol-cfw-fieldcfg__uploaddir > .components-button {
+	margin-top: 8px;
+}
+
+
+
+/* A hint inside a notice gets the gap a control's help would. */
+.blakol-cfw-fieldcfg .components-notice .blakol-cfw-fieldcfg__hint {
+	margin-top: 8px;
+}
+
+.blakol-cfw-fieldcfg__foot {
+	display: flex;
+	gap: 8px;
+	padding-top: 16px;
+}
+
+/* The Pricing and Conditional logic sections as cards rather than WP's
+   full-width panel rows. */
+.blakol-cfw-fieldcfg .components-panel__body {
+	margin: 16px 0 0;
+	padding: 0 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.blakol-cfw-fieldcfg .components-panel__body.is-opened {
+	padding-bottom: 16px;
+}
+
+.blakol-cfw-fieldcfg .components-panel__body-title {
+	margin: 0 -16px;
+	border-radius: 8px;
+	background: #f6f7f7;
+}
+
+.blakol-cfw-fieldcfg .components-panel__body.is-opened .components-panel__body-title {
+	margin-bottom: 8px;
+	border-bottom: 1px solid #dcdcde;
+	border-radius: 8px 8px 0 0;
+}
+
+.blakol-cfw-fieldcfg .components-panel__body-toggle.components-button {
+	padding: 12px 16px;
+
+	/* Room for the chevron WP places over the end of the row, so the
+	   badge and a long title stop short of it. */
+	padding-inline-end: 44px;
+	color: #1e1e1e;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+/* What a collapsed section holds ("Flat fee", "On"). The auto margin puts
+   the badge at the end of the header row, beside the chevron. */
+.blakol-cfw-section-badge {
+	flex: 0 0 auto;
+	margin-inline-start: auto;
+	padding: 1px 8px;
+	border: 1px solid #c7d7ee;
+	border-radius: 999px;
+	background: #f0f6fc;
+	color: #2271b1;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+}
+
+/* The edit-lock dialog, shown when another window holds the FORM. */
+.blakol-cfw-lock-dialog {
+	max-width: 480px;
+}
+
+.blakol-cfw-lock-dialog .components-notice {
+	margin: 0 0 12px;
+}
+
+.blakol-cfw-lock-dialog__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+/* The FORMs list: who has a FORM open in the builder right now. */
+.blakol-cfw-forms-editing {
+	display: block;
+	color: #996800;
+	font-size: 12px;
+}
+
+
+
+

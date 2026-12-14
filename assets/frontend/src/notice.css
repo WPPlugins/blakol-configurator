@@ -1,0 +1,150 @@
+/*
+ * The frontend notification popup rendered by `Notifications.js`
+ * (`showNotice`), for validation and other messages.
+ *
+ * Not part of the field theme. Colors come from `--blakol-cfw-notice-*`
+ * tokens with fallbacks, so a theme can change them.
+ */
+
+.blakol-cfw-notice {
+	position: fixed;
+	top: 24px;
+	left: 50%;
+	z-index: 2147483000; /* above any overlay */
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	box-sizing: border-box;
+	width: calc(100% - 32px);
+	max-width: 380px;
+	margin: 0;
+	padding: 14px 40px 14px 14px; /* right room for the close button */
+	background: var(--blakol-cfw-notice-bg, #fff);
+	color: var(--blakol-cfw-notice-fg, #1e1e1e);
+	border-radius: 10px;
+	border-left: 4px solid var(--blakol-cfw-notice-accent, #d97706);
+	box-shadow: 0 10px 34px rgba(0, 0, 0, 0.18);
+	font-size: 14px;
+	line-height: 1.4;
+	opacity: 0;
+	transform: translateX(-50%) translateY(-10px);
+	transition:
+		opacity 0.2s ease,
+		transform 0.2s ease;
+}
+
+.blakol-cfw-notice--in {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
+.blakol-cfw-notice__content {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.blakol-cfw-notice__message {
+	margin: 0;
+	overflow-wrap: break-word;
+}
+
+.blakol-cfw-notice__close {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--blakol-cfw-notice-close, #6b6b6b);
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.blakol-cfw-notice__close:hover,
+.blakol-cfw-notice__close:focus-visible {
+	background: rgba(0, 0, 0, 0.06);
+	color: var(--blakol-cfw-notice-fg, #1e1e1e);
+}
+
+/* The countdown ring (mode 'auto' only), which is also the icon on the left.
+   It empties over 3s, which must match `AUTO_CLOSE_MS` in
+   `Notifications.js`. */
+.blakol-cfw-notice__timer {
+	flex: 0 0 auto;
+	width: 22px;
+	height: 22px;
+	margin-top: 1px;
+}
+
+.blakol-cfw-notice__timer-track {
+	fill: none;
+	stroke: rgba(0, 0, 0, 0.12);
+	stroke-width: 4;
+}
+
+.blakol-cfw-notice__timer-fill {
+	fill: none;
+	stroke: var(--blakol-cfw-notice-accent, #d97706);
+	stroke-width: 4;
+	stroke-linecap: round;
+
+	/* r=15 → circumference 2π·15 ≈ 94.25 */
+	stroke-dasharray: 94.25;
+	stroke-dashoffset: 0;
+	transform: rotate(-90deg);
+	transform-origin: center;
+	animation: blakol-cfw-notice-countdown 3s linear forwards;
+}
+
+@keyframes blakol-cfw-notice-countdown {
+
+	from {
+		stroke-dashoffset: 0;
+	}
+
+	to {
+		stroke-dashoffset: 94.25;
+	}
+}
+
+/* The mark on the fields a notice names. `Notifications.markErrors` adds it
+   and it stays until the shopper edits the field. The ring goes on the
+   control, not the field wrapper, so side-by-side fields don't overlap.
+   Covers inputs and the radio and checkbox set. */
+.blakol-cfw-form__field--invalid .blakol-cfw-form__input,
+.blakol-cfw-form__field--invalid .blakol-cfw-form__input:focus,
+.blakol-cfw-form__field--invalid .blakol-cfw-form__buttons {
+	border-color: var(--blakol-cfw-notice-accent, #d97706);
+	box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22);
+}
+
+
+
+/* A single checkbox has no bordered control, so ring the box and tint its
+   label. */
+.blakol-cfw-form__field--invalid .blakol-cfw-form__checkbox {
+	color: var(--blakol-cfw-notice-accent, #d97706);
+}
+
+.blakol-cfw-form__field--invalid .blakol-cfw-form__checkbox input[type="checkbox"] {
+	outline: 2px solid var(--blakol-cfw-notice-accent, #d97706);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.blakol-cfw-notice {
+		transition: none;
+	}
+
+	.blakol-cfw-notice__timer-fill {
+		animation: none;
+	}
+}

@@ -1,0 +1,43 @@
+{
+    "name": "blakol/configurator",
+    "description": "Build product customization forms for WooCommerce — text fields, choices, image uploads, multistep wizards — with conditional logic, extra prices, and a developer-friendly API.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://blakol.eu/",
+    "authors": [
+        {
+            "name": "Blakol",
+            "homepage": "https://blakol.eu/"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "composer/installers": "^1.12 || ^2.2"
+    },
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "php-stubs/woocommerce-stubs": "^10.7",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "phpstan/phpstan": "^2.1",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "wp-coding-standards/wpcs": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Blakol\\Configurator\\": "src/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "phpcs": "phpcs --standard=phpcs.xml.dist",
+        "phpcbf": "phpcbf --standard=phpcs.xml.dist",
+        "phpstan": "phpstan analyse --memory-limit=2G",
+        "phpstan:baseline": "phpstan analyse --memory-limit=2G --generate-baseline"
+    }
+}

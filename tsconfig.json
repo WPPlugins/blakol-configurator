@@ -1,0 +1,23 @@
+{
+	"compilerOptions": {
+		"ignoreDeprecations": "6.0",
+		"target": "esnext",
+		"module": "esnext",
+		"moduleResolution": "node",
+		"jsx": "preserve",
+		"allowJs": true,
+		"checkJs": false,
+		"esModuleInterop": true,
+		"resolveJsonModule": true,
+		"isolatedModules": true,
+		"forceConsistentCasingInFileNames": true,
+		"noEmit": true,
+		"skipLibCheck": true,
+		"strict": false,
+		"noImplicitAny": true,
+		"lib": [ "esnext", "dom" ],
+		"types": [ "node" ]
+	},
+	"include": [ "assets/**/src/**/*.ts", "assets/**/src/**/*.tsx" ],
+	"exclude": [ "node_modules", "vendor", "assets/**/build" ]
+}

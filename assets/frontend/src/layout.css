@@ -1,0 +1,841 @@
+/*
+ * FORM layout and the base look of its controls, loaded on every product
+ * page that renders a FORM.
+ *
+ *   1. Layout: column widths and inline option grids. Widths are utility
+ *      classes (100 / 75 / 50 / 33 / 25 %) with separate mobile and desktop
+ *      values; one breakpoint at 768px switches them (`--m*` is the base,
+ *      `--d*` applies from 768px). An element gets `blakol-cfw-col` only
+ *      when a width is set. Keep the five widths in sync with
+ *      `fields/optionExtras.js` and PHP `WidthSanitizer`.
+ *
+ *   2. Base control styles (further down): text-like inputs, selects and the
+ *      uploaded-file list. Each control fills its field wrapper, so a field's
+ *      width shows. Colors and sizes are `--blakol-cfw-input-*` tokens on the
+ *      form root, so a field theme overrides tokens instead of rules. Styles
+ *      are keyed off classes only, with no inline visual styles.
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Clicking labels, titles or option cards should not select their text.
+   Only the boxes a shopper types in keep their text selectable. */
+.blakol-cfw-form-root {
+	user-select: none;
+}
+
+.blakol-cfw-form-root input,
+.blakol-cfw-form-root textarea,
+.blakol-cfw-form-root select,
+.blakol-cfw-form-root [contenteditable="true"] {
+	user-select: text;
+}
+
+/* An option group or field row with widths. It wraps so the columns pack;
+   the choice handlers set their inline gap to 0 here so the percentages add
+   up. Without this sheet the columns still pack as inline blocks. */
+.blakol-cfw-cols {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+/* An element with a width is an inline cell. `border-box` keeps the % exact
+   with padding and border, so 50% + 50% fit on one row; `vertical-align:top`
+   aligns cells of different heights. An option without its own width takes
+   the whole row. */
+.blakol-cfw-col {
+	box-sizing: border-box;
+	display: inline-block;
+	vertical-align: top;
+	width: 100%;
+}
+
+/* Mobile (base) widths. */
+.blakol-cfw-col--m75 {
+	width: 75%;
+}
+
+.blakol-cfw-col--m50 {
+	width: 50%;
+}
+
+.blakol-cfw-col--m33 {
+	width: 33.3333%;
+}
+
+.blakol-cfw-col--m25 {
+	width: 25%;
+}
+
+/* Desktop widths (>= 768px) override the mobile base. */
+@media (min-width: 768px) {
+
+	.blakol-cfw-col--d100 {
+		width: 100%;
+	}
+
+	.blakol-cfw-col--d75 {
+		width: 75%;
+	}
+
+	.blakol-cfw-col--d50 {
+		width: 50%;
+	}
+
+	.blakol-cfw-col--d33 {
+		width: 33.3333%;
+	}
+
+	.blakol-cfw-col--d25 {
+		width: 25%;
+	}
+}
+
+/* A field column's input fills the column so the width shows. Option labels
+   contain no such controls, so radios and checkboxes are untouched. */
+.blakol-cfw-col .blakol-cfw-form__input,
+.blakol-cfw-col select,
+.blakol-cfw-col textarea {
+	box-sizing: border-box;
+	width: 100%;
+}
+
+/* An option's description: a full-width block on its own line under
+   the option title. In flex option labels (radio, swatch) the handler also
+   sets `flex-wrap:wrap` so it drops below the face. */
+.blakol-cfw-option-desc {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+}
+
+/* An option label with a description wraps it onto its own line and keeps
+   title and description together at the top, even when the card is
+   stretched to a taller neighbor's height. */
+.blakol-cfw-option--has-desc {
+	flex-wrap: wrap;
+	align-content: flex-start;
+}
+
+
+/* "Show label" off (`config.show_label = false`): the label is hidden
+   visually but stays in the accessibility tree, so screen readers still
+   announce the field's name. */
+.blakol-cfw-form__label--sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Base control styles. The default theme tokens sit on the form root, where
+   a `blakol-cfw-theme-<slug>` class can override them. They match the
+   `--blakol-cfw-card-*` palette. `var()` fallbacks keep the styles working
+   outside the form root.
+   ───────────────────────────────────────────────────────────────────────── */
+.blakol-cfw-form,
+.blakol-cfw-actions {
+	--blakol-cfw-input-bg: #fff;
+	--blakol-cfw-input-fg: #1a1a1a;
+	--blakol-cfw-input-border: #c4ccd4;
+	--blakol-cfw-input-border-hover: #9aa6b2;
+	--blakol-cfw-input-accent: #0f575c;
+	--blakol-cfw-input-focus-ring: rgba(15, 87, 92, 0.18);
+	--blakol-cfw-input-placeholder: #8b96a2;
+	--blakol-cfw-input-radius: 8px;
+
+	/* Space between a checkbox and its label. */
+	--blakol-cfw-checkbox-gap: 0.55em;
+
+	/* Space between options in an inline checkbox group: row gap, then the
+	   wider column gap. */
+	--blakol-cfw-option-gap: 0.4em 1.25em;
+
+	/* Radio buttons in their plain (not Segmented) look, with their own blue
+	   rather than the input accent. Not `--blakol-cfw-button-*`, which styles
+	   the wizard's Next button. */
+	--blakol-cfw-radio-bg: #fff;
+	--blakol-cfw-radio-border: #c3c4c7;
+	--blakol-cfw-radio-selected-bg: #f0f6fc;
+	--blakol-cfw-radio-selected-border: #2271b1;
+	--blakol-cfw-radio-radius: 6px;
+
+	
+
+	/* Divider, lighter than an input border. `space` is the height of the
+	   gap-only variant. */
+	--blakol-cfw-separator-color: #e0e4e8;
+	--blakol-cfw-separator-width: 1px;
+	--blakol-cfw-separator-gap: 0.85em;
+	--blakol-cfw-separator-space: 1.5em;
+	--blakol-cfw-separator-label-color: #6b7480;
+	--blakol-cfw-separator-label-size: 0.9em;
+
+	/* Vertical spacing. */
+	--blakol-cfw-field-gap: 18px;
+	--blakol-cfw-label-gap: 7px;
+	--blakol-cfw-label-ink: #1a1a1a;
+	--blakol-cfw-help-ink: #5b6b7b;
+
+	
+
+	/* Muted text in answer tables. */
+	--blakol-cfw-summary-muted: #5b6b7b;
+
+	
+}
+
+/* Space below the configurator, which renders right above WooCommerce's
+   quantity and Add to cart row. Scoped to the cart form; a shortcode or block
+   placement manages its own spacing. */
+form.cart .blakol-cfw-form {
+	margin-bottom: 20px;
+}
+
+/* The configurator gets a row of its own above the quantity box and Add to
+   cart button, even where a theme or page builder makes the cart form a
+   single non-wrapping flex row (Elementor Pro's Add to Cart widget in its
+   "Inline" layout). `!important` because that builder's selector is heavier
+   than any rule here should be. No effect on block or grid layouts. */
+form.cart:has(> .blakol-cfw-form-root),
+.woocommerce-variation-add-to-cart:has(> .blakol-cfw-form-root) {
+	flex-wrap: wrap !important;
+}
+
+/* May shrink: without `:has()` the row cannot wrap, and the configurator
+   shares it instead of pushing the button out. */
+.woocommerce-variation-add-to-cart > .blakol-cfw-form-root,
+form.cart > .blakol-cfw-form-root {
+	flex: 0 1 100%;
+}
+
+/* Elementor Pro's Add to Cart widget offsets every button after the first by
+   `--button-spacing`. Inside the configurator it is 0 so our own gaps apply. */
+form.cart .blakol-cfw-form-root {
+	--button-spacing: 0;
+}
+
+/* A wizard hides WooCommerce's quantity box and Add to cart button until its
+   last step, so nobody buys with steps unanswered. A class rather than an
+   inline style, so other code hiding the button is never undone. */
+form.cart .blakol-cfw-cart-held {
+	display: none !important;
+}
+
+
+
+/* A step on a branch the shopper did not take is marked `hidden`. Repeated
+   here because a theme's `button` or `section` rule can override the
+   browser's handling of that attribute. */
+.blakol-cfw-step[hidden],
+.blakol-cfw-step__tab[hidden] {
+	display: none !important;
+}
+
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   The FORM's own buttons on the product page, so they look finished on
+   themes that don't style a plain `button`:
+   - Next is the main button and takes the shop's Add to cart classes
+     (`buttonLook.js`); where those classes have no look, the zero-weight
+     `:where()` rule below draws a plain dark button;
+   - Back uses an outline style (`--blakol-cfw-action-*`);
+   - steps are tabs over a line; accordion step headers are plain rows.
+   Scoped to embedded mode.
+   ───────────────────────────────────────────────────────────────────────── */
+
+[data-display-mode="embedded"] .blakol-cfw-form__nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+:where([data-display-mode="embedded"] .blakol-cfw-form__nav-next) {
+	appearance: none;
+	margin: 0;
+	padding: 0.6em 1.1em;
+	font: inherit;
+	font-size: 0.875em;
+	line-height: 1.2;
+	color: var(--blakol-cfw-button-ink, #fff);
+	background: var(--blakol-cfw-button-bg, #1a1a1a);
+	border: 0;
+	border-radius: var(--blakol-cfw-button-radius, 4px);
+	cursor: pointer;
+}
+
+[data-display-mode="embedded"] .blakol-cfw-form__nav-back {
+	appearance: none;
+	margin: 0;
+	padding: 0.6em 1.1em;
+	font: inherit;
+	font-size: 0.875em;
+	line-height: 1.2;
+	text-transform: none;
+	letter-spacing: normal;
+	color: var(--blakol-cfw-action-ink, inherit);
+	background: var(--blakol-cfw-action-bg, transparent);
+	border: 1px solid var(--blakol-cfw-action-border, currentcolor);
+	border-radius: var(--blakol-cfw-action-radius, 4px);
+	box-shadow: none;
+	cursor: pointer;
+}
+
+
+
+[data-display-mode="embedded"] .blakol-cfw-form__nav-back:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+[data-display-mode="embedded"] .blakol-cfw-form__nav-back:hover:not(:disabled) {
+	background: var(--blakol-cfw-action-bg-hover, rgba(0, 0, 0, 0.05));
+}
+
+
+
+[data-display-mode="embedded"] .blakol-cfw-step__tabs {
+	border-bottom: 1px solid var(--blakol-cfw-tab-line, #dcdcde);
+}
+
+[data-display-mode="embedded"] .blakol-cfw-step__tab,
+[data-display-mode="embedded"] .blakol-cfw-step__head {
+	appearance: none;
+	margin: 0;
+	padding: 0.5em 0.85em;
+	font: inherit;
+	line-height: 1.3;
+	text-transform: none;
+	letter-spacing: normal;
+	color: inherit;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	cursor: pointer;
+}
+
+[data-display-mode="embedded"] .blakol-cfw-step__tab {
+	font-size: 0.9em;
+	text-align: start;
+}
+
+[data-display-mode="embedded"] .blakol-cfw-step__head {
+	padding-inline: 0.25em;
+	font-weight: 600;
+	border-bottom: 1px solid var(--blakol-cfw-tab-line, #dcdcde);
+}
+
+
+
+[data-display-mode="embedded"] .blakol-cfw-step__tab:hover:not(.is-locked),
+[data-display-mode="embedded"] .blakol-cfw-step__head:hover:not(.is-locked) {
+	background: var(--blakol-cfw-tab-bg-hover, rgba(0, 0, 0, 0.04));
+}
+
+
+
+/* The current step stands out, and steps you cannot jump to yet look
+   unavailable. */
+.blakol-cfw-step__tab.is-active {
+	font-weight: 600;
+	box-shadow: inset 0 -2px 0 var(--blakol-cfw-input-accent, #0f575c);
+}
+
+
+
+.blakol-cfw-step__tab.is-locked,
+.blakol-cfw-step__head.is-locked {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Vertical spacing on the product page, the same rules as the templated
+   modal.
+
+   Scoped by `data-display-mode="embedded"`, so another display mode keeps
+   its own spacing.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* A top margin from the second field on: no gap before the first or after
+   the last, so a box's padding is never doubled. */
+[data-display-mode="embedded"] .blakol-cfw-form__field + .blakol-cfw-form__field {
+	margin-top: var(--blakol-cfw-field-gap, 18px);
+}
+
+/* The wizard's progress bar (built in `Multistep.js` without a margin) gets
+   the same gap from the last field as fields have between them. */
+[data-display-mode="embedded"] .blakol-cfw-step__progressbar {
+	margin-top: var(--blakol-cfw-field-gap, 18px);
+}
+
+/* The label is a caption above its control. `:not(--sr-only)` skips the
+   visually hidden label (a checkbox shows its wording beside the box), where
+   these margins would fight the clipping. */
+[data-display-mode="embedded"] .blakol-cfw-form__label:not(.blakol-cfw-form__label--sr-only) {
+	display: block;
+	margin: 0 0 var(--blakol-cfw-label-gap, 7px);
+	color: var(--blakol-cfw-label-ink, #1a1a1a);
+	font-size: 13.5px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+/* Help text sits under its control, quieter than the label. */
+[data-display-mode="embedded"] .blakol-cfw-form__help {
+	margin: 6px 0 0;
+	color: var(--blakol-cfw-help-ink, #5b6b7b);
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+/* Field and option widths. `row-gap` spaces wrapped rows without affecting
+   the widths; the gutter is padding offset by a negative row margin, so the
+   outer edges stay flush and the percentages exact. */
+[data-display-mode="embedded"] .blakol-cfw-cols {
+	row-gap: 12px;
+	margin-inline: -6px;
+}
+
+[data-display-mode="embedded"] .blakol-cfw-col {
+	padding-inline: 6px;
+}
+
+/* Fields side by side. The sibling margin skips only the first field, which
+   would leave it 18px above its row neighbors. In a list with a sized field,
+   every field takes the gap and an empty first line pulls the list back up,
+   so the whole first row starts at the top. `flow-root` keeps that pull
+   inside the list. Browsers without `:has()` keep the plain spacing. */
+[data-display-mode="embedded"] .blakol-cfw-form__fields:has(> .blakol-cfw-col) {
+	display: flow-root;
+}
+
+[data-display-mode="embedded"] .blakol-cfw-form__fields:has(> .blakol-cfw-col)::before {
+	content: "";
+	display: block;
+	margin-bottom: calc(-1 * var(--blakol-cfw-field-gap, 18px));
+}
+
+[data-display-mode="embedded"] .blakol-cfw-form__fields:has(> .blakol-cfw-col) > .blakol-cfw-form__field {
+	margin-top: var(--blakol-cfw-field-gap, 18px);
+}
+
+
+
+/* A checkbox and its wording, with a gap between them. Covers the single
+   checkbox and checkbox group options, which share the `__checkbox` label.
+
+   `align-items: flex-start` keeps the box beside the first line when the
+   wording wraps; the small top margin lines it up with the text. */
+.blakol-cfw-form__checkbox {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--blakol-cfw-checkbox-gap, 0.55em);
+}
+
+.blakol-cfw-form__checkbox input[type="checkbox"] {
+	flex: none;
+	margin: 0.15em 0 0;
+}
+
+/* The `inline` arrangement of a checkbox group: options flow across and
+   wrap. Not scoped to a display mode, since it is a setting of the field.
+   The renderer skips it when options have their own widths
+   (`blakol-cfw-cols`). */
+.blakol-cfw-form__checkbox-group--inline {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--blakol-cfw-option-gap, 0.4em 1.25em);
+}
+
+
+
+/* --- Separator / divider -------------------------------------------
+   A labeled line is one flex row: the real <hr> is the first half and the
+   container's `::after` the second. That keeps a single <hr> in the markup
+   and needs no background mask behind the text, which would break on a
+   colored form background. */
+.blakol-cfw-form__separator--line {
+	display: flex;
+	align-items: center;
+	gap: var(--blakol-cfw-separator-gap, 0.85em);
+}
+
+.blakol-cfw-form__separator-rule {
+	flex: 1 1 auto;
+	height: 0;
+	margin: 0;
+	border: 0;
+	border-top:
+		var(--blakol-cfw-separator-width, 1px) solid
+		var(--blakol-cfw-separator-color, #e0e4e8);
+}
+
+.blakol-cfw-form__separator--line.blakol-cfw-form__separator--labelled::after {
+	content: "";
+	flex: 1 1 auto;
+	border-top:
+		var(--blakol-cfw-separator-width, 1px) solid
+		var(--blakol-cfw-separator-color, #e0e4e8);
+}
+
+/* The `space` variant is an empty gap between groups of fields, so it needs
+   an explicit height. */
+.blakol-cfw-form__separator--space {
+	min-height: var(--blakol-cfw-separator-space, 1.5em);
+}
+
+.blakol-cfw-form__separator--space.blakol-cfw-form__separator--labelled {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.blakol-cfw-form__separator-label {
+	flex: 0 1 auto;
+	color: var(--blakol-cfw-separator-label-color, #6b7480);
+	font-size: var(--blakol-cfw-separator-label-size, 0.9em);
+	line-height: 1.3;
+	text-align: center;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+
+
+/* Every text-like control fills its field wrapper, so the field's width
+   shows. The native file input is excluded. */
+.blakol-cfw-form__input:not(.blakol-cfw-form__input--file) {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	padding: 9px 12px;
+	color: var(--blakol-cfw-input-fg, #1a1a1a);
+	background-color: var(--blakol-cfw-input-bg, #fff);
+	border: 1px solid var(--blakol-cfw-input-border, #c4ccd4);
+	border-radius: var(--blakol-cfw-input-radius, 8px);
+	font: inherit;
+	line-height: 1.45;
+	transition:
+		border-color 0.12s ease,
+		box-shadow 0.12s ease;
+}
+
+.blakol-cfw-form__input:not(.blakol-cfw-form__input--file):hover {
+	border-color: var(--blakol-cfw-input-border-hover, #9aa6b2);
+}
+
+.blakol-cfw-form__input:not(.blakol-cfw-form__input--file):focus {
+	outline: none;
+	border-color: var(--blakol-cfw-input-accent, #0f575c);
+	box-shadow: 0 0 0 3px var(--blakol-cfw-input-focus-ring, rgba(15, 87, 92, 0.18));
+}
+
+.blakol-cfw-form__input::placeholder {
+	color: var(--blakol-cfw-input-placeholder, #8b96a2);
+	opacity: 1;
+}
+
+.blakol-cfw-form__input:not(.blakol-cfw-form__input--file):disabled {
+	background-color: #f3f4f6;
+	color: #9aa2ac;
+	cursor: not-allowed;
+}
+
+/* Textarea: a default height and vertical-only resize, so it can't be
+   dragged wider than its column. */
+.blakol-cfw-form__input--textarea {
+	display: block;
+	min-height: 104px;
+	resize: vertical;
+}
+
+/* The native file input is hidden: it is cleared after every pick, so it
+   would say "No file chosen" beside an attached file. The image upload shows
+   its own button (`__file-button`, a <label> for the input); other upload
+   types may show a drop zone. The input stays reachable with Tab, and its
+   focus ring is drawn on the button. */
+.blakol-cfw-form__input--file {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.blakol-cfw-form__file-button {
+	display: inline-flex;
+	align-items: center;
+	padding: 8px 16px;
+	color: var(--blakol-cfw-input-fg, #1a1a1a);
+	background-color: var(--blakol-cfw-input-bg, #fff);
+	border: 1px solid var(--blakol-cfw-input-border, #c4ccd4);
+	border-radius: var(--blakol-cfw-input-radius, 8px);
+	font: inherit;
+	line-height: 1.45;
+	cursor: pointer;
+}
+
+.blakol-cfw-form__file-button:hover {
+	border-color: var(--blakol-cfw-input-border-hover, #9aa6b2);
+}
+
+.blakol-cfw-form__input--file:focus-visible + .blakol-cfw-form__file-button {
+	outline: 2px solid var(--blakol-cfw-focus-outline, var(--blakol-cfw-input-accent, #0f575c));
+	outline-offset: 2px;
+}
+
+/* While a picture uploads. */
+.blakol-cfw-form__input--file:disabled + .blakol-cfw-form__file-button {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+/* The uploaded files under a file input, shown as removable chips. */
+.blakol-cfw-form__files {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.blakol-cfw-form__file {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	max-width: 100%;
+	padding: 5px 6px 5px 12px;
+	background: var(--blakol-cfw-input-bg, #fff);
+	border: 1px solid var(--blakol-cfw-input-border, #c4ccd4);
+	border-radius: 999px;
+	font-size: 0.9em;
+	line-height: 1.3;
+}
+
+.blakol-cfw-form__file-name {
+	max-width: 220px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.blakol-cfw-form__file-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	color: var(--blakol-cfw-input-placeholder, #8b96a2);
+	background: transparent;
+	border: 0;
+	border-radius: 50%;
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.blakol-cfw-form__file-remove:hover {
+	color: #d11;
+	background: rgba(221, 17, 17, 0.08);
+}
+
+/* The upload status / note line under a file input. */
+.blakol-cfw-form__file-note {
+	margin: 6px 0 0;
+	color: var(--blakol-cfw-input-placeholder, #8b96a2);
+	font-size: 0.9em;
+}
+
+
+
+/* The `blakol-cfw-card` utility class, which works on any field wrapper
+   through its "Class" setting. */
+.blakol-cfw-card {
+	padding: 16px;
+	background: var(--blakol-cfw-input-bg, #fff);
+	border: 1px solid var(--blakol-cfw-card-line, #e5e7eb);
+	border-radius: 12px;
+}
+
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Radio "Segmented (inline)" (`config.segmented`): the options render as one
+   connected pill of equal segments, the chosen one filled with the accent.
+   The script and PHP add `--segmented`, and the script skips its inline
+   button styles so these rules apply.
+   ───────────────────────────────────────────────────────────────────────── */
+.blakol-cfw-form__buttons--segmented {
+	display: inline-flex;
+	max-width: 100%;
+	box-sizing: border-box;
+	padding: 3px;
+	background: var(--blakol-cfw-seg-track, #eef1f4);
+	border: 1px solid var(--blakol-cfw-input-border, #c4ccd4);
+	border-radius: 10px;
+}
+
+.blakol-cfw-form__buttons--segmented .blakol-cfw-form__button {
+	flex: 1 1 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+	position: relative;
+	margin: 0;
+	padding: 8px 14px;
+	border: 0;
+	border-radius: 7px;
+	background: transparent;
+	color: var(--blakol-cfw-input-fg, #1a1a1a);
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.25;
+
+	/* A long option label wraps inside its segment instead of overflowing the
+	   pill. The row itself does not wrap; the pill grows to the tallest
+	   segment. Centered and hyphenated. */
+	white-space: normal;
+	overflow-wrap: break-word;
+	hyphens: auto;
+	text-align: center;
+	cursor: pointer;
+	transition:
+		background 0.14s ease,
+		color 0.14s ease;
+}
+
+/* The option text is a child span (`__button-face`). A theme's
+   `p, span { color }` would beat the inherited color, so the face is colored
+   directly with a two-class selector: `inherit` normally, white when
+   selected. */
+.blakol-cfw-form__buttons--segmented .blakol-cfw-form__button-face {
+	color: inherit;
+}
+
+.blakol-cfw-form__buttons--segmented .blakol-cfw-form__button.is-selected {
+	background: var(--blakol-cfw-input-accent, #0f575c);
+	color: #fff;
+}
+
+.blakol-cfw-form__buttons--segmented
+.blakol-cfw-form__button.is-selected
+.blakol-cfw-form__button-face {
+	color: #fff;
+}
+
+/* Thin dividers between segments, so the options read as separate even with
+   nothing selected. Hidden on both sides of the selected segment, whose fill
+   separates it. `inset-inline-start` keeps it right in RTL. */
+.blakol-cfw-form__buttons--segmented
+.blakol-cfw-form__button:not(:first-child)::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0;
+	top: 18%;
+	bottom: 18%;
+	width: 1px;
+	background: var(--blakol-cfw-seg-divider, #b3bcc6);
+}
+
+.blakol-cfw-form__buttons--segmented .blakol-cfw-form__button.is-selected::before,
+.blakol-cfw-form__buttons--segmented
+.blakol-cfw-form__button.is-selected + .blakol-cfw-form__button::before {
+	display: none;
+}
+
+/* Keyboard focus on a Radio button (plain or segmented), whose input is
+   visually hidden: a solid outline in the accent, on `:focus-visible` only. */
+.blakol-cfw-form__button:has(input:focus-visible) {
+	outline: 2px solid var(--blakol-cfw-focus-outline, var(--blakol-cfw-input-accent, #0f575c));
+	outline-offset: 2px;
+}
+
+
+
+/* Radio buttons in their plain (not Segmented) look: bordered buttons, the
+   chosen one ringed and tinted, colored by the `--blakol-cfw-radio-*`
+   tokens. Placed between the focus ring and the segmented hover, in order of
+   specificity. */
+.blakol-cfw-form__buttons:not(.blakol-cfw-form__buttons--segmented) .blakol-cfw-form__button {
+	display: inline-flex;
+	align-items: center;
+	cursor: pointer;
+	padding: 8px 14px;
+	border: 2px solid var(--blakol-cfw-radio-border, #c3c4c7);
+	border-radius: var(--blakol-cfw-radio-radius, 6px);
+	background: var(--blakol-cfw-radio-bg, #fff);
+}
+
+.blakol-cfw-form__buttons:not(.blakol-cfw-form__buttons--segmented) .blakol-cfw-form__button.is-selected {
+	border-color: var(--blakol-cfw-radio-selected-border, #2271b1);
+	background: var(--blakol-cfw-radio-selected-bg, #f0f6fc);
+}
+
+/* Hover on an unselected segment: a soft fill, so each reads as clickable.
+   The selected one keeps the accent. */
+.blakol-cfw-form__buttons--segmented
+.blakol-cfw-form__button:not(.is-selected):hover {
+	background: rgba(255, 255, 255, 0.6);
+}
+
+
+
+/* In a narrow modal the table scrolls inside its own box instead of
+   widening the dialog. */
+.blakol-cfw-form__summary-body {
+	overflow-x: auto;
+}
+
+.blakol-cfw-form__summary-table {
+	width: 100%;
+	margin: 0;
+	border-collapse: collapse;
+}
+
+
+
+.blakol-cfw-form__summary-empty {
+	margin: 0;
+	color: var(--blakol-cfw-summary-muted, #5b6b7b);
+}
+
+
+
+/* The summary panel beside the wizard: a word longer than the panel (a link,
+   a long code) wraps instead of widening the page. `min-width` lets the
+   panel, a flex item, shrink below that word. */
+.blakol-cfw-step__summary {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+
+
+/* The step title takes focus when a step opens, so a screen reader reads it.
+   It is not a control and is not reached with Tab, so it gets no focus
+   ring. */
+.blakol-cfw-step__title:focus {
+	outline: none;
+}
+
+

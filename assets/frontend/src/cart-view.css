@@ -1,0 +1,466 @@
+/* Cart "Customized" badge, the view-details modal and the inline summary. */
+
+/* Keep under 2 KB gzipped. Loaded only on cart and checkout. RTL-safe. */
+
+.blakol-cfw-cart-view-marker {
+	display: none;
+}
+
+/* Hiding our rows under a line (.blakol-cfw-cart-view-host) is at the end of
+   this file. */
+
+.blakol-cfw-cart-view {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	margin-top: 0.25em;
+}
+
+.blakol-cfw-cart-view__badge {
+	display: inline-block;
+	padding: 0.15em 0.6em;
+	font-size: 0.8em;
+	font-weight: 600;
+	line-height: 1.4;
+	color: #1d4ed8;
+	background: #dbeafe;
+	border-radius: 999px;
+}
+
+/*
+ * Custom badge markup (Settings → Cart & Checkout, or the FORM's own
+ * setting). The built-in pill style is removed so it does not clash with the
+ * store's markup; only `display` is kept, so it still sits beside
+ * "View details".
+ */
+.blakol-cfw-cart-view__badge--custom {
+	padding: 0;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+	color: inherit;
+	background: none;
+	border-radius: 0;
+}
+
+.blakol-cfw-cart-view__trigger {
+	background: none;
+	border: 0;
+	padding: 0;
+	font-size: 0.85em;
+	color: #1d4ed8;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.blakol-cfw-cart-view__trigger:hover,
+.blakol-cfw-cart-view__trigger:focus {
+	color: #1e3a8a;
+	outline: 2px solid #1d4ed8;
+	outline-offset: 2px;
+}
+
+.blakol-cfw-cart-modal-open {
+	overflow: hidden;
+}
+
+.blakol-cfw-cart-modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(17, 24, 39, 0.6);
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;
+}
+
+.blakol-cfw-cart-modal {
+	background: #fff;
+	border-radius: 0.5rem;
+	max-width: 32rem;
+	width: 100%;
+	max-height: 90vh;
+	overflow-y: auto;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+	outline: none;
+}
+
+.blakol-cfw-cart-modal__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 1rem 1.25rem;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+.blakol-cfw-cart-modal__title {
+	margin: 0;
+	font-size: 1.1rem;
+	font-weight: 600;
+}
+
+.blakol-cfw-cart-modal__close {
+	background: none;
+	border: 0;
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+	color: #6b7280;
+	padding: 0 0.25em;
+}
+
+.blakol-cfw-cart-modal__close:hover,
+.blakol-cfw-cart-modal__close:focus {
+	color: #111827;
+	outline: 2px solid #1d4ed8;
+	outline-offset: 2px;
+}
+
+.blakol-cfw-cart-modal__body {
+	padding: 1rem 1.25rem;
+}
+
+.blakol-cfw-cart-modal__section-heading {
+	margin: 0 0 0.5rem;
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: #374151;
+}
+
+.blakol-cfw-cart-modal__section-heading:not(:first-child) {
+	margin-top: 1.25rem;
+}
+
+.blakol-cfw-cart-modal__selections,
+.blakol-cfw-cart-modal__pricing {
+	margin: 0;
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.35rem 1rem;
+}
+
+.blakol-cfw-cart-modal__selection-label,
+.blakol-cfw-cart-modal__pricing-label {
+	margin: 0;
+	font-weight: 500;
+	color: #4b5563;
+}
+
+.blakol-cfw-cart-modal__selection-value,
+.blakol-cfw-cart-modal__pricing-value {
+	margin: 0;
+	color: #111827;
+}
+
+/* The element around one label and its value. Beside each other they sit
+   directly on the list's grid; only the "label above" layout below uses it. */
+.blakol-cfw-cart-summary__selection {
+	display: contents;
+}
+
+/* A data table's answers take the full width, under their own label. */
+.blakol-cfw-cart-summary__selection--table > dt,
+.blakol-cfw-cart-summary__selection--table > dd {
+	grid-column: 1 / -1;
+}
+
+.blakol-cfw-cart-modal__pricing-label--total,
+.blakol-cfw-cart-modal__pricing-value--total {
+	border-top: 1px solid #e5e7eb;
+	padding-top: 0.35rem;
+	margin-top: 0.35rem;
+	font-weight: 600;
+}
+
+.blakol-cfw-cart-modal__actions {
+	padding: 0.75rem 1.25rem;
+	border-top: 1px solid #e5e7eb;
+	display: flex;
+	gap: 0.5rem;
+	justify-content: flex-end;
+}
+
+.blakol-cfw-cart-modal__actions:empty {
+	display: none;
+}
+
+
+
+/* ---------------------------------------------------------------------
+   The inline details panel.
+
+   The same content as the modal above (`cartSummaryBody.js`), shown in the
+   cart line instead, when the `cart_summary_display` option is `inline`.
+
+   Its `--blakol-cfw-cart-summary-*` tokens default to the
+   `--blakol-cfw-summary-*` palette in `layout.css`, so it matches the
+   product page.
+   --------------------------------------------------------------------- */
+
+/*
+ * No border, radius or background: the panel is part of the cart line and
+ * should not fight the theme's own frame. A store that wants a box adds it
+ * against this class.
+ *
+ * `container-type` lets the two-column rule below use the panel's own width,
+ * which is much narrower than the window.
+ */
+.blakol-cfw-cart-summary {
+	--blakol-cfw-cart-summary-ink: var(--blakol-cfw-summary-ink, #1a1a1a);
+	--blakol-cfw-cart-summary-muted: var(--blakol-cfw-summary-muted, #5b6b7b);
+	--blakol-cfw-cart-summary-line: var(--blakol-cfw-summary-line, #e2e5e9);
+
+	font-size: 13px;
+	container-type: inline-size;
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0.5em 0 0.75em;
+	color: var(--blakol-cfw-cart-summary-ink);
+}
+
+.blakol-cfw-cart-summary__title {
+	margin: 0 0 0.5em;
+
+	/* The cart line's font, not the theme's heading font. */
+	font-family: inherit;
+	font-size: 0.8em;
+	font-weight: 700;
+	color: var(--blakol-cfw-cart-summary-muted);
+}
+
+/* The built-in "Your build" heading. A custom `cart_summary_title_html`
+   gets `--custom` instead and keeps its own look. */
+.blakol-cfw-cart-summary__title--default {
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.blakol-cfw-cart-summary__title--custom {
+	font-size: inherit;
+	font-weight: inherit;
+	color: inherit;
+}
+
+.blakol-cfw-cart-summary__selections,
+.blakol-cfw-cart-summary__pricing {
+	margin: 0;
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.35rem 1rem;
+}
+
+.blakol-cfw-cart-summary__pricing {
+	margin-top: 0.75em;
+}
+
+.blakol-cfw-cart-summary__section-heading {
+	margin: 1em 0 0.35em;
+	font-size: 0.85em;
+	font-weight: 600;
+	color: var(--blakol-cfw-cart-summary-muted);
+}
+
+.blakol-cfw-cart-summary__selection-label,
+.blakol-cfw-cart-summary__pricing-label {
+	margin: 0;
+	font-weight: 400;
+	color: var(--blakol-cfw-cart-summary-muted);
+}
+
+.blakol-cfw-cart-summary__selection-value,
+.blakol-cfw-cart-summary__pricing-value {
+	margin: 0;
+	font-weight: 600;
+	color: var(--blakol-cfw-cart-summary-ink);
+
+	/* A long text answer wraps instead of widening the grid past the
+	   cart line. */
+	overflow-wrap: anywhere;
+}
+
+/* Typed text keeps its spaces and line breaks: they are part of the answer,
+   and per-character pricing charges them. */
+.blakol-cfw-cart-summary__selection-value--verbatim,
+.blakol-cfw-cart-modal__selection-value--verbatim {
+	white-space: pre-wrap;
+}
+
+.blakol-cfw-cart-summary__actions {
+	display: flex;
+	gap: 0.5rem;
+	margin-top: 0.75em;
+}
+
+.blakol-cfw-cart-summary__actions:empty {
+	display: none;
+}
+
+/*
+ * Two columns of label/value pairs, as four grid tracks; `column-count` could
+ * split a `dt` from its `dd`. Applies only once the panel itself is 560px
+ * wide, so narrower panels keep one column.
+ *
+ * Selections only: the price breakdown stays in one column, because its rows
+ * add up to the total below them.
+ */
+@container (min-width: 560px) {
+
+	.blakol-cfw-cart-summary--cols-2 .blakol-cfw-cart-summary__selections {
+		grid-template-columns: max-content 1fr max-content 1fr;
+		column-gap: 2rem;
+	}
+}
+
+/*
+ * The "label above the value" layout (`cart_summary_label_position`). Each
+ * answer is one block, so two columns fit a narrower panel than above.
+ */
+.blakol-cfw-cart-summary--labels-above .blakol-cfw-cart-summary__selections {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.75rem 2rem;
+}
+
+.blakol-cfw-cart-summary--labels-above .blakol-cfw-cart-summary__selection {
+	display: block;
+	min-width: 0;
+}
+
+.blakol-cfw-cart-summary--labels-above .blakol-cfw-cart-summary__selection--table {
+	grid-column: 1 / -1;
+}
+
+@container (min-width: 400px) {
+
+	.blakol-cfw-cart-summary--labels-above.blakol-cfw-cart-summary--cols-2 .blakol-cfw-cart-summary__selections {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/*
+ * Inline mode only: the badge chips get their own line, and the trigger and
+ * the Edit button share the line below. In inline mode this element sits
+ * outside `.blakol-cfw-cart-view`, so the opened panel lands between them.
+ */
+.blakol-cfw-cart-view__badge--line {
+	display: block;
+	margin-bottom: 0.35em;
+
+	/* In a theme's flex row `display: block` has no effect; a full-width
+	   basis breaks the line there. */
+	flex-basis: 100%;
+}
+
+/*
+ * Added by `wireInlineToggle()` to the element that holds the chips and
+ * controls, so the full-width basis above can wrap. Has no effect on a
+ * container that is not flex.
+ */
+.blakol-cfw-cart-view-line {
+	flex-wrap: wrap;
+}
+
+/*
+ * The full-width controls row, when `hoistControls()` lifted the trigger and
+ * the Edit button out of a card's product block. The chips stay beside the
+ * product name. The theme's container is no longer the parent, so the row is
+ * laid out here.
+ */
+.blakol-cfw-cart-view-controls {
+	display: flex;
+	align-items: center;
+	gap: 0.35em 0.75em;
+	margin: 0.35em 0;
+}
+
+/* The wrapper's own top margin is for sitting under a product name; in the
+   row it would only push the second line away from the first. */
+.blakol-cfw-cart-view-controls .blakol-cfw-cart-view {
+	margin-top: 0;
+}
+
+/*
+ * The full-width row the panel gets on a table cart line. Left unstyled, so
+ * the theme's own cell styles apply.
+ *
+ * A theme rule such as `.shop_table tr { display: block }` outranks the
+ * browser's `[hidden]` style, so the row must be hidden here explicitly.
+ */
+.blakol-cfw-cart-summary-row[hidden] {
+	display: none;
+}
+
+/* The trigger in inline mode. It shares the modal trigger's link style;
+   themes can style the open state through `aria-expanded`. */
+.blakol-cfw-cart-view__trigger--disclosure[aria-expanded="true"] {
+	font-weight: 600;
+}
+
+/* Custom `cart_summary_toggle_html`: drop the built-in underline and link
+   color, as with the custom badge. */
+.blakol-cfw-cart-view__trigger--custom {
+	font-size: inherit;
+	color: inherit;
+	text-decoration: none;
+}
+
+/*
+ * Inline mode, server-rendered controls only. The script moves them into their
+ * own row, so they start invisible and `wireInlineToggle()` reveals them once
+ * placed. `visibility` keeps the line's height, so nothing reflows.
+ *
+ * If the script never runs, the delayed zero-length animation reveals them
+ * after 1.5s anyway.
+ */
+[data-blakol-cfw-cart-placing] {
+	visibility: hidden;
+	animation: blakol-cfw-cart-placing-fallback 0s linear 1.5s forwards;
+}
+
+[data-blakol-cfw-cart-placing].blakol-cfw-placed {
+	visibility: visible;
+	animation: none;
+}
+
+@keyframes blakol-cfw-cart-placing-fallback {
+
+	to {
+		visibility: visible;
+	}
+}
+
+/* On the block checkout the panel follows the order-summary line, because
+   that line is a single flex row (picture, name, price). */
+.wc-block-components-order-summary-item + .blakol-cfw-cart-summary {
+	margin: 4px 0 16px;
+}
+
+/* The block checkout stacks a line's details in a column; wrapping would push
+   "Show build details" into a second column under the price. */
+.wc-block-components-order-summary-item .blakol-cfw-cart-view-line {
+	flex-wrap: nowrap;
+}
+
+/* When the script finds a marker it adds .blakol-cfw-cart-view-host to the
+   line, and our rows there are hidden, since "View details" shows them: the
+   FORM's answers (tagged `.blakol-cfw-cart-row` by the server) and the
+   marker's row. The variation and other plugins' rows stay. Block cart,
+   checkout and mini-cart: each row is a child of the list; classic: a dt + dd
+   pair with the tag inside the dd. Without JS the rows stay visible.
+   Last in the file because these selectors outrank the summary's `dt` / `dd`
+   rules; `!important` because WooCommerce's and themes' `dl.variation dt`
+   rules outrank a class. */
+.blakol-cfw-cart-view-host .wc-block-components-product-details > :has(.blakol-cfw-cart-row, .blakol-cfw-cart-view-marker),
+.blakol-cfw-cart-view-host .variation > dd:has(.blakol-cfw-cart-row, .blakol-cfw-cart-view-marker),
+.blakol-cfw-cart-view-host .variation > dt:has(+ dd .blakol-cfw-cart-row),
+.blakol-cfw-cart-view-host .variation > dt:has(+ dd .blakol-cfw-cart-view-marker),
+.blakol-cfw-cart-view-host .wc-item-meta > li:has(.blakol-cfw-cart-row, .blakol-cfw-cart-view-marker),
+.blakol-cfw-cart-view-host .blakol-cfw-cart-view-ours {
+	display: none !important;
+}
+
+/* The block cart's " / " separator after the last visible row (marked by
+   cartView.js); the rows after it are ours and hidden. */
+.blakol-cfw-cart-view-host .wc-block-components-product-details > .blakol-cfw-cart-view-last > [aria-hidden="true"] {
+	display: none;
+}

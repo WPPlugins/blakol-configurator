@@ -1,0 +1,35 @@
+{
+	"name": "blakol-configurator-for-woocommerce",
+	"version": "1.0.0",
+	"description": "Build product customization forms for WooCommerce — text fields, choices, image uploads, multistep wizards — with conditional logic, extra prices, and a developer-friendly API.",
+	"author": "Blakol",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"homepage": "https://blakol.eu/",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/blakol/blakol-configurator-for-woocommerce.git"
+	},
+	"engines": {
+		"node": ">=18"
+	},
+	"cssnano": {
+		"preset": [
+			"default",
+			{
+				"mergeRules": false
+			}
+		]
+	},
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start"
+	},
+	"devDependencies": {
+		"@wordpress/api-fetch": "^7.46.0",
+		"@wordpress/dataviews": "^14.2.0",
+		"@wordpress/eslint-plugin": "^22.13.0",
+		"@wordpress/prettier-config": "^4.28.0",
+		"@wordpress/scripts": "^30.21.0"
+	}
+}

@@ -1,0 +1,2286 @@
+# Copyright (C) 2026 Blakol
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Blakol Configurator – Product Options for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/blakol-configurator\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-06T14:39:49+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: blakol-configurator\n"
+
+#. Plugin Name of the plugin
+#: blakol-configurator.php
+msgid "Blakol Configurator – Product Options for WooCommerce"
+msgstr ""
+
+#. Description of the plugin
+#: blakol-configurator.php
+msgid "Build product customization forms for WooCommerce — text fields, choices, image uploads, multistep wizards — with conditional logic, extra prices, and a developer-friendly API."
+msgstr ""
+
+#. Author of the plugin
+#: blakol-configurator.php
+msgid "Blakol"
+msgstr ""
+
+#. Author URI of the plugin
+#: blakol-configurator.php
+msgid "https://blakol.eu/"
+msgstr ""
+
+#: blakol-configurator.php:27
+msgid "Another copy of Blakol Configurator is already active, so this one was not activated. Deactivate the other copy first to use this one."
+msgstr ""
+
+#: blakol-configurator.php:28
+msgid "Plugin not activated"
+msgstr ""
+
+#: src/Admin/BuilderPage.php:34
+#: src/Admin/Menu.php:22
+#: src/Admin/Menu.php:23
+msgid "Configurator"
+msgstr ""
+
+#. translators: %s: the field's label.
+#: src/Admin/OrderItemMeta.php:47
+#, php-format
+msgid "%s (not shown to the customer)"
+msgstr ""
+
+#: src/Admin/ProductMetaBox.php:43
+msgid "Configurator FORMs"
+msgstr ""
+
+#. translators: %d: FORM id
+#: src/Admin/ProductMetaBox.php:212
+#: src/Api/RestController.php:1252
+#: assets/admin/build/product-metabox.js
+#, php-format,js-format
+msgid "FORM #%d"
+msgstr ""
+
+#: src/Admin/ProductMetaBox.php:225
+msgid "Assigned to this product"
+msgstr ""
+
+#: src/Admin/ProductMetaBox.php:232
+#: assets/admin/build/product-metabox.js
+msgid "Category match"
+msgstr ""
+
+#: src/Admin/ProductMetaBox.php:233
+#: assets/admin/build/product-metabox.js
+msgid "Tag match"
+msgstr ""
+
+#. translators: %s: product category name
+#: src/Admin/ProductMetaBox.php:237
+#, php-format
+msgid "Category: %s"
+msgstr ""
+
+#. translators: %s: product tag name
+#: src/Admin/ProductMetaBox.php:239
+#, php-format
+msgid "Tag: %s"
+msgstr ""
+
+#: src/Admin/ProductMetaBox.php:241
+msgid "Assigned to ALL products"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:30
+#: src/Admin/SettingsPage.php:31
+#: assets/admin/build/settings.js
+msgid "Configurator Settings"
+msgstr ""
+
+#: src/Api/FormGraphController.php:124
+#: src/Forms/GraphPlan.php:33
+msgid "The FORM could not be saved: what the builder sent is incomplete. Reload the page and try again."
+msgstr ""
+
+#: src/Api/FormGraphController.php:134
+msgid "This FORM is open for editing in another window of yours. Nothing was saved from this window."
+msgstr ""
+
+#. translators: %s: the name of the user editing the FORM.
+#: src/Api/FormGraphController.php:137
+#, php-format
+msgid "%s is editing this FORM now. Nothing was saved from this window."
+msgstr ""
+
+#: src/Api/FormGraphController.php:166
+msgid "The builder window is not identified."
+msgstr ""
+
+#: src/Api/FormGraphController.php:240
+#: src/Api/FormGraphController.php:287
+#: assets/admin/build/builder.js
+msgid "Step"
+msgstr ""
+
+#: src/Api/FormGraphController.php:251
+#: src/Api/FormGraphController.php:265
+#: src/Api/FormGraphController.php:278
+#: assets/admin/build/builder.js
+msgid "Field"
+msgstr ""
+
+#. translators: 1: "Step" or "Field", 2: its title or key, 3: what is wrong.
+#: src/Api/FormGraphController.php:355
+#, php-format
+msgid "%1$s “%2$s”: %3$s"
+msgstr ""
+
+#: src/Api/FormGraphController.php:366
+msgid "Nothing was saved: your changes are still in the builder, so you can fix this and save again."
+msgstr ""
+
+#: src/Api/FormGraphController.php:373
+msgid "The FORM could not be saved: the database reported an error."
+msgstr ""
+
+#: src/Api/FormGraphController.php:380
+#: src/Api/RestController.php:428
+#: src/Api/RestController.php:444
+#: src/Api/RestController.php:475
+#: src/Api/RestController.php:517
+#: src/Api/RestController.php:808
+#: src/Api/RestController.php:939
+#: src/Api/RestController.php:954
+#: src/Api/RestController.php:1059
+#: src/Api/RestController.php:1131
+#: src/Api/RestController.php:1211
+#: src/Api/RestController.php:1237
+msgid "FORM not found."
+msgstr ""
+
+#: src/Api/RestController.php:339
+msgid "Your session has expired. Please refresh the page and try again."
+msgstr ""
+
+#: src/Api/RestController.php:358
+msgid "Too many requests. Please slow down and try again shortly."
+msgstr ""
+
+#: src/Api/RestController.php:386
+#: src/Api/RestController.php:1140
+msgid "A FORM name is required."
+msgstr ""
+
+#: src/Api/RestController.php:409
+msgid "Failed to create the FORM. Please try again."
+msgstr ""
+
+#: src/Api/RestController.php:526
+msgid "A field key and type are required."
+msgstr ""
+
+#: src/Api/RestController.php:533
+#: src/Api/RestController.php:678
+msgid "A field with that key already exists in this FORM."
+msgstr ""
+
+#: src/Api/RestController.php:591
+msgid "Failed to create the field. Please try again."
+msgstr ""
+
+#: src/Api/RestController.php:604
+msgid "That field type is not available on this site."
+msgstr ""
+
+#: src/Api/RestController.php:620
+msgid "The selected display mode is not available on this site."
+msgstr ""
+
+#: src/Api/RestController.php:660
+#: src/Api/RestController.php:785
+#: src/Api/RestController.php:817
+msgid "Field not found."
+msgstr ""
+
+#: src/Api/RestController.php:670
+msgid "A field key is required."
+msgstr ""
+
+#: src/Api/RestController.php:772
+msgid "Failed to save the field. Please try again."
+msgstr ""
+
+#: src/Api/RestController.php:825
+msgid "This field does not accept file uploads."
+msgstr ""
+
+#: src/Api/RestController.php:838
+msgid "No file was received. Please choose a file and try again."
+msgstr ""
+
+#. translators: %d: maximum number of files this field accepts.
+#: src/Api/RestController.php:847
+#, php-format
+msgid "This field accepts at most %d file."
+msgid_plural "This field accepts at most %d files."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: human-readable size limit, e.g. "100 MB".
+#: src/Api/RestController.php:877
+#, php-format
+msgid "The files together must be %s or smaller."
+msgstr ""
+
+#: src/Api/RestController.php:976
+msgid "Failed to create the step. Please try again."
+msgstr ""
+
+#: src/Api/RestController.php:989
+#: src/Api/RestController.php:1033
+msgid "Step not found."
+msgstr ""
+
+#: src/Api/RestController.php:1020
+msgid "Failed to save the step. Please try again."
+msgstr ""
+
+#: src/Api/RestController.php:1079
+msgid "Unknown assignment target type."
+msgstr ""
+
+#: src/Api/RestController.php:1088
+msgid "A target id is required for product, category, and tag assignments."
+msgstr ""
+
+#: src/Api/RestController.php:1097
+msgid "Failed to create the assignment. Please try again."
+msgstr ""
+
+#: src/Api/RestController.php:1118
+msgid "Assignment not found."
+msgstr ""
+
+#: src/Api/RestController.php:1151
+msgid "Unknown FORM status."
+msgstr ""
+
+#: src/Api/RestController.php:1198
+msgid "Failed to save the FORM. Please try again."
+msgstr ""
+
+#: src/Api/RestController.php:1282
+msgid "Unknown taxonomy. Expected product_cat or product_tag."
+msgstr ""
+
+#. translators: %d: product id
+#: src/Api/RestController.php:1322
+#, php-format
+msgid "Product #%d (missing)"
+msgstr ""
+
+#: src/Api/RestController.php:1328
+#: assets/admin/build/builder.js
+#: assets/admin/build/product-metabox.js
+msgid "All products"
+msgstr ""
+
+#: src/Api/RestController.php:1330
+msgid "Unknown target"
+msgstr ""
+
+#: src/Api/RestController.php:1335
+msgid "Unknown term"
+msgstr ""
+
+#. translators: %d: term id
+#: src/Api/RestController.php:1342
+#, php-format
+msgid "Term #%d (missing)"
+msgstr ""
+
+#. translators: %d: product id
+#: src/Api/RestController.php:1349
+#, php-format
+msgid "Product #%d"
+msgstr ""
+
+#: src/Api/RestController.php:1362
+msgid "A section cannot be nested, and a field cannot be its own parent."
+msgstr ""
+
+#: src/Api/RestController.php:1370
+msgid "The parent section is invalid."
+msgstr ""
+
+#: src/Api/Sanitizer/ConditionSanitizer.php:34
+msgid "That condition is not available on this site."
+msgstr ""
+
+#: src/Api/Sanitizer/ConditionSanitizer.php:52
+msgid "That condition operator is not available on this site."
+msgstr ""
+
+#. translators: %s: the key of the field whose rule it is.
+#: src/Api/Sanitizer/ConditionSanitizer.php:61
+#, php-format
+msgid "The rule on “%s” reads that same field. A rule cannot read its own field: open that field’s conditional logic and pick another field, or turn the rule off."
+msgstr ""
+
+#. translators: %s: the field key the rule points at.
+#: src/Api/Sanitizer/ConditionSanitizer.php:73
+#, php-format
+msgid "A rule points at “%s”, which is not a field in this FORM. Open the rule and pick a field that exists, or remove the rule."
+msgstr ""
+
+#. translators: 1: the field whose rule it is, 2: the field key the rule points at.
+#: src/Api/Sanitizer/ConditionSanitizer.php:78
+#, php-format
+msgid "The rule on “%1$s” points at “%2$s”, which is not a field in this FORM. Open that field’s conditional logic and pick a field that exists, or turn the rule off."
+msgstr ""
+
+#: src/Api/SettingsController.php:69
+msgid "Invalid settings payload."
+msgstr ""
+
+#: src/ConditionalLogic/Operator/ContainsOperator.php:15
+#: assets/admin/build/builder.js
+msgid "contains"
+msgstr ""
+
+#: src/ConditionalLogic/Operator/EmptyOperator.php:15
+#: assets/admin/build/builder.js
+msgid "is empty"
+msgstr ""
+
+#: src/ConditionalLogic/Operator/EqualsOperator.php:15
+#: assets/admin/build/builder.js
+msgid "equals"
+msgstr ""
+
+#: src/ConditionalLogic/Operator/NotEmptyOperator.php:15
+#: assets/admin/build/builder.js
+msgid "is not empty"
+msgstr ""
+
+#: src/ConditionalLogic/Operator/NotEqualsOperator.php:15
+#: assets/admin/build/builder.js
+msgid "does not equal"
+msgstr ""
+
+#. translators: 1: operator id, 2: existing class, 3: rejected class
+#: src/ConditionalLogic/Operator/Registry.php:25
+#, php-format
+msgid "Condition operator \"%1$s\" is already registered by %2$s; rejecting overwrite by %3$s."
+msgstr ""
+
+#: src/DisplayMode/EmbeddedMode.php:18
+#: assets/admin/build/builder.js
+#: assets/admin/build/settings.js
+msgid "Embedded (in product page)"
+msgstr ""
+
+#. translators: 1: mode id, 2: existing class, 3: rejected class
+#: src/DisplayMode/Registry.php:25
+#, php-format
+msgid "Display mode \"%1$s\" is already registered by %2$s; rejecting overwrite by %3$s."
+msgstr ""
+
+#. translators: %s: field label
+#. translators: %s: field name.
+#: src/FieldTypes/AbstractFieldType.php:32
+#: src/FieldTypes/Free/CheckboxField.php:54
+#: src/FieldTypes/Free/CheckboxGroupField.php:68
+#: src/Frontend/ScriptLoader.php:491
+#, php-format
+msgid "%s is required."
+msgstr ""
+
+#. translators: 1: field label, 2: maximum length
+#: src/FieldTypes/AbstractFieldType.php:50
+#: src/FieldTypes/Free/TextareaField.php:72
+#: src/FieldTypes/Free/TextField.php:77
+#, php-format
+msgid "%1$s must be %2$d characters or fewer."
+msgstr ""
+
+#: src/FieldTypes/AbstractFieldType.php:113
+msgid "This field"
+msgstr ""
+
+#: src/FieldTypes/Free/CheckboxField.php:18
+msgid "Checkbox (single)"
+msgstr ""
+
+#: src/FieldTypes/Free/CheckboxField.php:68
+#: assets/admin/build/builder.js
+msgid "Yes"
+msgstr ""
+
+#: src/FieldTypes/Free/CheckboxField.php:69
+#: assets/admin/build/builder.js
+msgid "No"
+msgstr ""
+
+#: src/FieldTypes/Free/CheckboxGroupField.php:20
+msgid "Checkbox group"
+msgstr ""
+
+#. translators: %s: field label
+#: src/FieldTypes/Free/CheckboxGroupField.php:80
+#: src/FieldTypes/Free/RadioField.php:72
+#: src/FieldTypes/Free/SelectField.php:86
+#, php-format
+msgid "%s contains an invalid choice."
+msgstr ""
+
+#: src/FieldTypes/Free/DateField.php:19
+msgid "Date"
+msgstr ""
+
+#. translators: %s: field label
+#: src/FieldTypes/Free/DateField.php:98
+#, php-format
+msgid "%s must be a valid date."
+msgstr ""
+
+#. translators: 1: field label, 2: earliest date
+#: src/FieldTypes/Free/DateField.php:111
+#, php-format
+msgid "%1$s must be on or after %2$s."
+msgstr ""
+
+#. translators: 1: field label, 2: latest date
+#: src/FieldTypes/Free/DateField.php:122
+#, php-format
+msgid "%1$s must be on or before %2$s."
+msgstr ""
+
+#: src/FieldTypes/Free/EmailField.php:19
+msgid "Email"
+msgstr ""
+
+#. translators: %s: field label
+#: src/FieldTypes/Free/EmailField.php:65
+#, php-format
+msgid "%s must be a valid email address."
+msgstr ""
+
+#: src/FieldTypes/Free/FileUploadField.php:27
+msgid "File upload (image)"
+msgstr ""
+
+#: src/FieldTypes/Free/FileUploadField.php:101
+msgid "The file failed to upload. Please try again."
+msgstr ""
+
+#: src/FieldTypes/Free/FileUploadField.php:108
+msgid "The uploaded file could not be read."
+msgstr ""
+
+#. translators: %s: human-readable max size
+#. translators: %s: the largest image size, e.g. "64 MB".
+#: src/FieldTypes/Free/FileUploadField.php:118
+#: src/Frontend/ScriptLoader.php:472
+#, php-format
+msgid "The image must be %s or smaller."
+msgstr ""
+
+#: src/FieldTypes/Free/FileUploadField.php:128
+#: src/Frontend/ScriptLoader.php:473
+msgid "Only JPG, PNG, GIF, or WebP images are allowed."
+msgstr ""
+
+#: src/FieldTypes/Free/FileUploadField.php:139
+#: src/FieldTypes/Free/FileUploadField.php:149
+msgid "The file is not a valid image."
+msgstr ""
+
+#: src/FieldTypes/Free/FileUploadField.php:157
+msgid "The file type does not match its contents."
+msgstr ""
+
+#: src/FieldTypes/Free/FileUploadField.php:171
+msgid "The file was not received as a valid upload."
+msgstr ""
+
+#: src/FieldTypes/Free/FileUploadField.php:183
+msgid "The image could not be saved. Please try again."
+msgstr ""
+
+#: src/FieldTypes/Free/FileUploadField.php:371
+msgid "The uploads directory is not writable."
+msgstr ""
+
+#: src/FieldTypes/Free/FileUploadField.php:381
+msgid "Could not create the upload directory."
+msgstr ""
+
+#: src/FieldTypes/Free/FileUploadField.php:408
+msgid "The WordPress uploads directory is unavailable."
+msgstr ""
+
+#. translators: %s: display path of the target folder.
+#: src/FieldTypes/Free/FileUploadField.php:418
+#, php-format
+msgid "The folder %s could not be created — check the uploads directory permissions."
+msgstr ""
+
+#. translators: %s: display path of the target folder.
+#: src/FieldTypes/Free/FileUploadField.php:435
+#, php-format
+msgid "The folder %s exists but is not writable."
+msgstr ""
+
+#. translators: %s: display path of the target folder.
+#: src/FieldTypes/Free/FileUploadField.php:443
+#, php-format
+msgid "The folder %s is writable — uploads will be stored there."
+msgstr ""
+
+#: src/FieldTypes/Free/HtmlField.php:17
+msgid "HTML / heading / paragraph"
+msgstr ""
+
+#: src/FieldTypes/Free/NumberField.php:18
+msgid "Number"
+msgstr ""
+
+#. translators: %s: field label
+#: src/FieldTypes/Free/NumberField.php:72
+#, php-format
+msgid "%s must be a number."
+msgstr ""
+
+#. translators: 1: field label, 2: minimum
+#: src/FieldTypes/Free/NumberField.php:84
+#, php-format
+msgid "%1$s must be at least %2$s."
+msgstr ""
+
+#. translators: 1: field label, 2: maximum
+#: src/FieldTypes/Free/NumberField.php:95
+#, php-format
+msgid "%1$s must be at most %2$s."
+msgstr ""
+
+#. translators: 1: field label, 2: step increment
+#: src/FieldTypes/Free/NumberField.php:108
+#, php-format
+msgid "%1$s must be in steps of %2$s."
+msgstr ""
+
+#: src/FieldTypes/Free/RadioField.php:20
+msgid "Radio buttons"
+msgstr ""
+
+#: src/FieldTypes/Free/SelectField.php:20
+msgid "Select / dropdown"
+msgstr ""
+
+#: src/FieldTypes/Free/SeparatorField.php:17
+msgid "Separator / divider"
+msgstr ""
+
+#: src/FieldTypes/Free/TelephoneField.php:18
+msgid "Telephone"
+msgstr ""
+
+#. translators: %s: field label
+#: src/FieldTypes/Free/TelephoneField.php:67
+#, php-format
+msgid "%s is not in the expected format."
+msgstr ""
+
+#: src/FieldTypes/Free/TextareaField.php:18
+msgid "Textarea (multi-line)"
+msgstr ""
+
+#: src/FieldTypes/Free/TextField.php:18
+msgid "Text (single line)"
+msgstr ""
+
+#. translators: %s: field label
+#: src/FieldTypes/Free/TextField.php:88
+#, php-format
+msgid "%s can contain digits only (0–9)."
+msgstr ""
+
+#. translators: 1: field-type id, 2: existing class, 3: rejected class
+#: src/FieldTypes/Registry.php:25
+#, php-format
+msgid "Field type \"%1$s\" is already registered by %2$s; rejecting overwrite by %3$s."
+msgstr ""
+
+#: src/Forms/FormLock.php:97
+#: assets/admin/build/builder.js
+msgid "Another user"
+msgstr ""
+
+#: src/Forms/GraphPlan.php:192
+msgid "The FORM could not be saved: it refers to a step or field that is not part of it. Reload the page and try again."
+msgstr ""
+
+#: src/Frontend/CartIntegration.php:99
+msgid "This page has expired. Please reload it, choose the options again and add the product to the cart."
+msgstr ""
+
+#: src/Frontend/CartIntegration.php:121
+msgid "Please choose this product’s options on its page before adding it to the cart."
+msgstr ""
+
+#: src/Frontend/CartViewer.php:147
+#: src/Frontend/CartViewer.php:262
+msgid "Customized"
+msgstr ""
+
+#: src/Frontend/CartViewer.php:149
+#: src/Frontend/CartViewer.php:303
+msgid "View details"
+msgstr ""
+
+#: src/Frontend/CartViewer.php:150
+msgid "Customization details"
+msgstr ""
+
+#: src/Frontend/CartViewer.php:151
+#: src/Frontend/ScriptLoader.php:465
+#: assets/admin/build/builder.js
+msgid "Close"
+msgstr ""
+
+#: src/Frontend/CartViewer.php:152
+msgid "Price breakdown"
+msgstr ""
+
+#: src/Frontend/CartViewer.php:153
+msgid "Base price"
+msgstr ""
+
+#: src/Frontend/CartViewer.php:154
+msgid "Total"
+msgstr ""
+
+#: src/Frontend/CartViewer.php:155
+msgid "Your selections"
+msgstr ""
+
+#: src/Frontend/CartViewer.php:304
+#: assets/admin/build/settings.js
+msgid "Show build details"
+msgstr ""
+
+#: src/Frontend/CartViewer.php:305
+msgid "Hide build details"
+msgstr ""
+
+#: src/Frontend/CartViewer.php:306
+#: assets/admin/build/settings.js
+msgid "Your build"
+msgstr ""
+
+#: src/Frontend/ProductPage.php:94
+msgid "Powered by Blakol"
+msgstr ""
+
+#: src/Frontend/ScriptLoader.php:462
+#: assets/admin/build/builder.js
+msgid "Add to cart"
+msgstr ""
+
+#: src/Frontend/ScriptLoader.php:463
+msgid "Back"
+msgstr ""
+
+#: src/Frontend/ScriptLoader.php:464
+msgid "Next"
+msgstr ""
+
+#. translators: 1: position of the current step, 2: number of steps on the shopper's path.
+#: src/Frontend/ScriptLoader.php:467
+#, php-format
+msgid "Step %1$s of %2$s"
+msgstr ""
+
+#. translators: %s: step number.
+#: src/Frontend/ScriptLoader.php:469
+#, php-format
+msgid "Step %s"
+msgstr ""
+
+#: src/Frontend/ScriptLoader.php:470
+msgid "Form completion"
+msgstr ""
+
+#: src/Frontend/ScriptLoader.php:474
+msgid "Uploading…"
+msgstr ""
+
+#: src/Frontend/ScriptLoader.php:475
+msgid "The upload could not be completed. Please try again."
+msgstr ""
+
+#: src/Frontend/ScriptLoader.php:476
+msgid "Remove file"
+msgstr ""
+
+#: src/Frontend/ScriptLoader.php:477
+msgid "Choose an image"
+msgstr ""
+
+#: src/Frontend/ScriptLoader.php:478
+msgid "Choose another image"
+msgstr ""
+
+#. translators: %s: maximum number of files, e.g. "5".
+#: src/Frontend/ScriptLoader.php:480
+#, php-format
+msgid "You can upload at most %s files."
+msgstr ""
+
+#: src/Frontend/ScriptLoader.php:481
+msgid "Please check the highlighted field."
+msgstr ""
+
+#. translators: %d: number of fields to complete.
+#: src/Frontend/ScriptLoader.php:483
+#, php-format
+msgid "Please complete the %d highlighted fields to continue."
+msgstr ""
+
+#. translators: %s: comma-separated list of field names still to fill in.
+#: src/Frontend/ScriptLoader.php:485
+#, php-format
+msgid "Still missing: %s."
+msgstr ""
+
+#. translators: %s: comma-separated list of field names whose entry is invalid (out of range, malformed) rather than absent.
+#: src/Frontend/ScriptLoader.php:487
+#, php-format
+msgid "Please check: %s."
+msgstr ""
+
+#. translators: %d: how many further fields are missing beyond the ones listed.
+#: src/Frontend/ScriptLoader.php:489
+#, php-format
+msgid "%d more"
+msgstr ""
+
+#: src/Frontend/ScriptLoader.php:492
+msgid "This field is required."
+msgstr ""
+
+#: src/Frontend/ScriptLoader.php:493
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: src/Frontend/TemplateLocator.php:26
+#: assets/admin/build/builder.js
+msgid "Default"
+msgstr ""
+
+#. translators: 1: template name, 2: the missing slot(s), e.g. "fields"
+#: src/Frontend/TemplateLocator.php:32
+#, php-format
+msgid "%1$s (the theme’s file has no \"%2$s\" slot, so the plugin’s own is used)"
+msgstr ""
+
+#. translators: 1: required PHP version, 2: current PHP version
+#: src/functions.php:50
+#, php-format
+msgid "Blakol Configurator requires PHP %1$s or later. You are running PHP %2$s."
+msgstr ""
+
+#. translators: 1: required WP version, 2: current WP version
+#: src/functions.php:61
+#, php-format
+msgid "Blakol Configurator requires WordPress %1$s or later. You are running WordPress %2$s."
+msgstr ""
+
+#. translators: %s: required WooCommerce version
+#: src/functions.php:71
+#, php-format
+msgid "Blakol Configurator requires WooCommerce %s or later to be installed and active."
+msgstr ""
+
+#. translators: 1: required WooCommerce version, 2: current WooCommerce version
+#: src/functions.php:80
+#, php-format
+msgid "Blakol Configurator requires WooCommerce %1$s or later. You are running WooCommerce %2$s."
+msgstr ""
+
+#: src/functions.php:88
+msgid "Blakol Configurator cannot start: some of its files are missing. Delete the plugin and install it again. (Running it from the source code? Run \"composer install\" in the plugin folder.)"
+msgstr ""
+
+#. translators: %s: the field-type id that was not registered
+#: src/functions.php:98
+#, php-format
+msgid "Field type \"%s\" was not registered: Blakol Configurator does not support custom field types, because the product page cannot show them."
+msgstr ""
+
+#. translators: %s: the condition-operator id that was not registered
+#: src/functions.php:113
+#, php-format
+msgid "Condition operator \"%s\" was not registered: Blakol Configurator does not support custom condition operators, because the FORM editor and the product page cannot use them."
+msgstr ""
+
+#. translators: %s: the display-mode id that was not registered
+#: src/functions.php:128
+#, php-format
+msgid "Display mode \"%s\" was not registered: Blakol Configurator does not support custom display modes, because a FORM cannot be set to them."
+msgstr ""
+
+#: src/Privacy/Eraser.php:28
+#: src/Privacy/Exporter.php:46
+#: src/Privacy/PolicyContent.php:20
+msgid "Blakol Configurator"
+msgstr ""
+
+#: src/Privacy/Eraser.php:72
+msgid "Removed uploaded files associated with this account."
+msgstr ""
+
+#. translators: %d: count of order-linked configurations retained
+#: src/Privacy/Eraser.php:78
+#, php-format
+msgid "%d configuration linked to a past order was anonymised but retained for order-history integrity."
+msgid_plural "%d configurations linked to past orders were anonymised but retained for order-history integrity."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Privacy/Exporter.php:69
+msgid "Product configurations"
+msgstr ""
+
+#: src/Privacy/Exporter.php:85
+msgid "Reference"
+msgstr ""
+
+#: src/Privacy/Exporter.php:89
+#: assets/admin/build/builder.js
+msgid "Status"
+msgstr ""
+
+#: src/Privacy/Exporter.php:93
+msgid "FORM"
+msgstr ""
+
+#: src/Privacy/Exporter.php:97
+#: assets/admin/build/builder.js
+msgid "Product"
+msgstr ""
+
+#: src/Privacy/Exporter.php:102
+msgid "Calculated price"
+msgstr ""
+
+#: src/Privacy/Exporter.php:107
+msgid "Created"
+msgstr ""
+
+#: src/Privacy/Exporter.php:111
+msgid "Updated"
+msgstr ""
+
+#: src/Privacy/PolicyContent.php:25
+msgid "When you customise products on this site using Blakol Configurator, the form template you used, the product you customised, the values you entered, any files you uploaded, and timestamps are stored in this site's database. If you are logged in, your user account ID is linked to the configuration."
+msgstr ""
+
+#: src/Privacy/PolicyContent.php:29
+msgid "Configurations and uploaded files are stored on this site, in dedicated custom database tables and a private upload sub-directory. Nothing is transmitted to Blakol."
+msgstr ""
+
+#: src/Privacy/PolicyContent.php:33
+msgid "Configurations placed as part of an order are retained for as long as the order itself is retained, so order history and downloads remain consistent. Draft, in-cart, or abandoned configurations may be automatically deleted after a configurable retention window set by the site administrator."
+msgstr ""
+
+#: src/Privacy/PolicyContent.php:37
+msgid "You can request a copy of your configuration data, or its erasure, via this site's Tools → Export Personal Data and Tools → Erase Personal Data screens. On erasure, configurations linked to a completed order are anonymised but retained for order-history integrity; all other configurations and uploaded files are removed."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Editing was taken over"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "You took this FORM over in another window, so this window can no longer save it."
+msgstr ""
+
+#. translators: %s: the name of the user who took the FORM over.
+#: assets/admin/build/builder.js
+#, js-format
+msgid "%s took over editing this FORM, so this window can no longer save it."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Changes you had not saved in this window were not saved."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Back to FORMs"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "This FORM is being edited"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "You have this FORM open in another window. Only one window can edit a FORM at a time."
+msgstr ""
+
+#. translators: %s: the name of the user editing the FORM.
+#: assets/admin/build/builder.js
+#, js-format
+msgid "%s is editing this FORM right now. Only one person can edit a FORM at a time."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "That window has unsaved changes. If you take over here, they will be lost."
+msgstr ""
+
+#. translators: %s: the name of the user editing the FORM.
+#: assets/admin/build/builder.js
+#, js-format
+msgid "%s has unsaved changes. If you take over, those changes will be lost."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "You can also wait here: the FORM opens by itself as soon as it is free."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Take over"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Remove this section? Its grouped fields move back out — they are not deleted."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Remove this field?"
+msgstr ""
+
+#. translators: %s: comma-separated field names.
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Show/hide rule on: %s"
+msgid_plural "Show/hide rules on: %s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/admin/build/builder.js
+msgid "These rules use this field and are removed with it:"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "A field left with no rule is always shown; any other rule left empty is removed. Cancel if you would rather rewrite the rules first."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "This field is shown only when its conditions are met"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgctxt "round mark on a field that has show/hide conditions; 2–3 letters at most"
+msgid "IF"
+msgstr ""
+
+#. translators: %s: pricing mode, e.g. "Flat fee"
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Pricing: %s"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Basic"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Selection"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Specialized"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Layout"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Other"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Add field"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Edit field"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Cancel"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "OK"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Edit step"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Step title"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Description"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Navigation label"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Short label for the step’s tab (e.g. “Type”). Falls back to the step title when empty."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Delete step"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Drag to reorder"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "(untitled field)"
+msgstr ""
+
+#. translators: 1: field key, 2: field type label
+#: assets/admin/build/builder.js
+#, js-format
+msgid "%1$s · %2$s"
+msgstr ""
+
+#. translators: %s: field label/key
+#. translators: %s: step title
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Move %s up"
+msgstr ""
+
+#. translators: %s: field label/key
+#. translators: %s: step title
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Move %s down"
+msgstr ""
+
+#. translators: %s: field label/key
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Duplicate %s"
+msgstr ""
+
+#. translators: %s: field label/key
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Delete %s"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Entry"
+msgstr ""
+
+#. translators: %d: number of fields in the section
+#: assets/admin/build/builder.js
+#, js-format
+msgid "%d field"
+msgid_plural "%d fields"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/admin/build/builder.js
+msgid "Drag to reorder step"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "No fields yet — add one below, or drag fields here."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "No fields yet — add one below."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "No fields in this section yet."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Loading…"
+msgstr ""
+
+#. translators: %d: next step number
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Step %d"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Add step"
+msgstr ""
+
+#. translators: 1: step number, 2: total steps
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Unassigned fields"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Fields"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Category"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Tag"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Could not load assignments."
+msgstr ""
+
+#. translators: 1: term name, 2: product count
+#: assets/admin/build/builder.js
+#, js-format
+msgid "%1$s (%2$d products)"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Loading assignments…"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Where this FORM appears on your store."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Direct product assignments"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Not assigned to any product directly. Open a product, find the “Configurator FORMs” box, and add this FORM there."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Priority"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Enabled"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Direct assignments are managed from each product’s “Configurator FORMs” box."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Bulk assignment rules"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "No bulk rules yet. Add one below."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Type"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Target"
+msgstr ""
+
+#. translators: %s: the rule's target label
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Remove the bulk rule \"%s\"? The FORM will stop applying to those products."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Could not remove the rule."
+msgstr ""
+
+#: assets/admin/build/builder.js
+#: assets/admin/build/product-metabox.js
+msgid "Remove"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Apply to"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "A product category"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "A product tag"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Higher wins when several FORMs match the same product."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Pick a category or tag first."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Could not add the rule."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Add rule"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "This FORM already has a rule for that target."
+msgstr ""
+
+#. translators: %d: number of products
+#: assets/admin/build/builder.js
+#, js-format
+msgid "This FORM will be applied to %d product(s)."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "(sampled at the first 200 products)"
+msgstr ""
+
+#. translators: %d: number of products
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Conflict preview — on %d product(s) this FORM overlaps with another FORM:"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "this FORM wins"
+msgstr ""
+
+#. translators: %s: the winning FORM's name
+#: assets/admin/build/builder.js
+#, js-format
+msgid "“%s” wins; this FORM is shadowed here"
+msgstr ""
+
+#. translators: %d: count of further conflict products
+#: assets/admin/build/builder.js
+#, js-format
+msgid "…and %d more."
+msgstr ""
+
+#: assets/admin/build/builder.js
+#: assets/admin/build/settings.js
+msgid "Tabs"
+msgstr ""
+
+#: assets/admin/build/builder.js
+#: assets/admin/build/settings.js
+msgid "Accordion"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Add to cart button label"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Replace the default “Add to cart” button text on products this FORM is assigned to. Leave blank to keep WooCommerce’s default."
+msgstr ""
+
+#: assets/admin/build/builder.js
+#: assets/admin/build/settings.js
+msgid "Cart badge HTML"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Overrides the “Customized” chip on the cart line for this FORM only. Leave blank to inherit the site-wide badge from Configurator Settings → Cart & Checkout (and, if that is blank too, the built-in chip). HTML is allowed."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Inherits the site-wide badge"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "FORM priority"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "When several FORMs match the same product, the higher priority wins. Sets the priority for assignments created from now on — existing assignments keep their own."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Step layout"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "How the multistep wizard is presented on the product page."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Active"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Archived"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Draft"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Loading FORM…"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "← Back to FORMs"
+msgstr ""
+
+#. translators: %d: number of fields in the FORM
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Fields & Steps (%d)"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Settings"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Assignments"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "You have unsaved changes. Leave without saving?"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Unsaved changes"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Please enter a name for the FORM."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Save"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "This FORM is assigned but never wins — another FORM outranks it on every product it is assigned to. Increase its priority, or change the assignment."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "FORM name"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Slug"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "URL-safe identifier. A collision is auto-resolved with a numeric suffix on save."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Display mode"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Multi-step wizard"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Split the FORM into multiple steps. Works with every display mode."
+msgstr ""
+
+#. translators: 1: Current page number, 2: Total number of pages.
+#: assets/admin/build/builder.js
+msgid "14 more field types: swatches, range slider, date range, signature, address, repeater and more"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Pop-up, drawer and full-page display, and a visual flow builder"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Branching steps, AND/OR conditions and a sticky summary"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Pricing per option, formulas, lookup tables, tiers and per role"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "FORM templates, duplicate, import and export"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Edit from cart, save for later, share by link, PDF, presets and quote requests"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "A translation panel with auto-translate"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Coming in Pro"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Pro will be a separate plugin. It will add:"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Create a new FORM"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Name"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Shown in the admin builder. Customers never see this name."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "URL-safe identifier. Auto-generated from the name unless you edit it."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Where the FORM appears on the product page. You can change this later."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Create FORM"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Open in another window of yours"
+msgstr ""
+
+#. translators: %s: the name of the user editing the FORM.
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Editing: %s"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Mode"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Last updated"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Wins on"
+msgstr ""
+
+#. translators: 1: products won, 2: products assigned
+#: assets/admin/build/builder.js
+#, js-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: assets/admin/build/builder.js
+#: assets/admin/build/product-metabox.js
+msgid "Edit"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Delete"
+msgstr ""
+
+#. translators: %s: FORM name
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Delete the FORM \"%s\"? This action cannot be undone."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Could not delete this FORM."
+msgstr ""
+
+#: assets/admin/build/builder.js
+#: assets/admin/build/product-metabox.js
+msgid "Loading FORMs…"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "No FORMs yet"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Customisation FORMs let your customers choose options before they add a product to the cart — engraving, lens prescriptions, gift wrap, anything you can express as fields."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Create your first FORM"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Create new FORM"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Search FORMs"
+msgstr ""
+
+#. translators: 1: step title, 2: field label
+#: assets/admin/build/builder.js
+#, js-format
+msgid "%1$s — %2$s"
+msgstr ""
+
+#. translators: 1: field name, 2: field key
+#: assets/admin/build/builder.js
+#, js-format
+msgid "%1$s (key: %2$s)"
+msgstr ""
+
+#. translators: 1: the field the rule is on.
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Not saved: the rule on “%1$s” reads that same field. A rule can only read a field that comes before its own field. To fix it, open “%1$s” → Conditional logic and pick another field, or turn the rule off."
+msgstr ""
+
+#. translators: 1: the field the rule is on, 2: the field the rule reads.
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Not saved: the rule on “%1$s” reads “%2$s”, but “%2$s” now comes after “%1$s”. A rule can only read a field that comes before its own field. To fix it, move “%2$s” back before “%1$s”, or open “%1$s” → Conditional logic and pick another field (or turn the rule off)."
+msgstr ""
+
+#. translators: %s: field name.
+#: assets/admin/build/builder.js
+#, js-format
+msgid "the rule on “%s” reads that same field"
+msgstr ""
+
+#. translators: 1: the field the rule is on, 2: the field the rule reads.
+#: assets/admin/build/builder.js
+#, js-format
+msgid "the rule on “%1$s” reads “%2$s”, which now comes after it"
+msgstr ""
+
+#. translators: 1: number of rules, 2: the list of rules, each naming its two fields.
+#: assets/admin/build/builder.js
+#, js-format
+msgid "Not saved: %1$d rule reads a field it cannot read: %2$s. A rule can only read a field that comes before its own field. To fix it, move the field it reads back before it, or open the field the rule is on → Conditional logic and pick another field (or turn the rule off)."
+msgid_plural "Not saved: %1$d rules read a field they cannot read: %2$s. A rule can only read a field that comes before its own field. To fix each one, move the field it reads back before it, or open the field the rule is on → Conditional logic and pick another field (or turn the rule off)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: field name.
+#: assets/admin/build/builder.js
+#, js-format
+msgid "%s — now comes after this field"
+msgstr ""
+
+#. translators: 1: the field the rule reads, 2: the field the rule is on.
+#: assets/admin/build/builder.js
+#, js-format
+msgid "This rule cannot read “%1$s”, because “%1$s” now comes after “%2$s”. A rule can only read a field that comes before its own field. Move “%1$s” back before “%2$s”, or pick another field here. The FORM cannot be saved until then."
+msgstr ""
+
+#. translators: %s: field name.
+#: assets/admin/build/builder.js
+#, js-format
+msgid "%s — this field itself"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "A rule cannot read its own field. Pick another field here. The FORM cannot be saved until then."
+msgstr ""
+
+#. translators: %s: the field key the rule points at.
+#: assets/admin/build/builder.js
+#, js-format
+msgid "%s — field not in this FORM"
+msgstr ""
+
+#. translators: %s: the field key the rule points at.
+#: assets/admin/build/builder.js
+#, js-format
+msgid "No field in this FORM has the key “%s” — the field was deleted or its key was changed. Pick another field here, or remove this rule. The FORM cannot be saved until then."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "On"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Conditional logic"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Add a field above this one to use it as a show/hide condition."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Enable the Conditional Logic"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Off: the field is always shown."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "— none —"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Condition"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Value"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "— select —"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Display format"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "How a chosen date reads back in the cart, the order and a summary. It does not change the picker — that always follows the shopper’s own browser. What gets stored is the ISO date the picker submits, whatever you choose here."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Site default"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "6 September 2026"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Target folder"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Optional. Organises uploads under uploads/blakol-configurator/<folder>/ (letters, numbers, dashes — it can’t leave that folder). Leave blank to use the default folder."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "The writability check could not run. Please try again."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Check folder is writable"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Field settings"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Label"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Names the row in the cart and on the order. The shopper never sees the field itself."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Optional admin-only label shown in the builder only — not on the product page."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Field key"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Developer-facing identifier, unique per FORM. Used in hooks and conditional logic."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Placeholder"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Help text"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Required"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Show on the customer's order"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "When ON, the field appears on the customer's order email, the order-received page and My Account — with its price contribution (always shown, even when it is zero). When OFF, only you see it: the row still reaches the order, marked “not shown to the customer” on the order screen and in your own new-order email. Nothing the shopper filled in is ever discarded. The cart and the checkout summary are governed separately."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Show in cart summary"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "When ON, the field is listed under the cart line, in the checkout summary, and in the \"View details\" popup. Turn OFF to keep it out of the way at checkout — the field still applies its price, and still reaches the order either way. The price breakdown always stays complete, so its rows keep adding up to the total."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Show label on form"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "When ON, the field label is shown above the field on the product page. Turn OFF to hide it there (e.g. when the step name already says it) — the label still shows in the builder and is still read by screen readers."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "One option per line, or flowing across and wrapping. Inline suits short options; rows suit sentences. Ignored when the options carry their own widths."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "One per row"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Inline"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Allow deselecting"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Let the buyer clear their choice by clicking the selected option again."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Segmented (inline) style"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Render the options as one connected toggle pill (equal segments, active one filled) — best for 2–3 short options."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Placeholder option"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Shown as the empty first choice."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Checkbox label"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Text shown beside the box (e.g. “I accept the terms”)."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Max length"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "0 = up to 10,000 characters (the built-in limit). Set a number to allow less — or more."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Digits only"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "The shopper can type only the digits 0–9: letters, spaces and signs do not appear. Phones show the number keypad, and there are no up/down arrows. Leading zeros are kept. Use it for an order number or a code; for an amount or a quantity, use the Number field."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Min"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Max"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "The range this field accepts. Leave a box empty for no limit. Enforced on the server as well as in the picker, so a scripted or stale submission cannot slip a date past it."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Earliest"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Latest"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Pattern (regex)"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Optional HTML5 pattern, e.g. \\d{6,} for at least 6 digits. Leave blank for no constraint."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Divider label"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Optional text shown centred on the divider. Leave blank for a plain line."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Style"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Line"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Space"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "“Line” draws a horizontal rule; “Space” adds vertical spacing only (styled by your theme)."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "CSS class"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Optional extra class(es) for theming the divider."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Images only (JPG, PNG, GIF, WebP), up to the largest upload your site allows (WordPress shows it under Media → Add New)."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Delete field"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Content"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Use the Code tab to paste HTML — typing it into Visual shows the tags instead of applying them. Scripts and unknown tags are removed when you save."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Type text or paste HTML. Scripts and unknown tags are removed when you save."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Options"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "No options yet — add at least one."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Remove option"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Title"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "value"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "+ Add option"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "One amount for the whole field, whichever option is chosen."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Charged per item — multiplied by the cart quantity."
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Flat fee"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Percentage"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "No price change"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Percentage of base price"
+msgstr ""
+
+#: assets/admin/build/builder.js
+#: assets/admin/build/settings.js
+msgid "Pricing"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Pricing mode"
+msgstr ""
+
+#: assets/admin/build/builder.js
+msgid "Percentage (%)"
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "Product-specific"
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "Draft — not shown on the product page until it is Active."
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "Archived — not shown on the product page."
+msgstr ""
+
+#. translators: %s: FORM name
+#: assets/admin/build/product-metabox.js
+#, js-format
+msgid "Edit FORM “%s” (opens in a new tab)"
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "Could not load FORMs."
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "— Select a FORM to add —"
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "No FORM assigned directly to this product."
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "Add a FORM"
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "All available FORMs are assigned."
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "Create a FORM first →"
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "No configurator renders on this product."
+msgstr ""
+
+#. translators: 1: FORM name, 2: the rule that matched, e.g. "Assigned to ALL products"
+#: assets/admin/build/product-metabox.js
+#, js-format
+msgid "This product has no FORM of its own, but “%1$s” renders here — %2$s."
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "Multiple FORMs match this product"
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "Renders on this product"
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "When several FORMs match one product the winner is decided by: (1) match type — a product-specific assignment beats a category, a category beats a tag, a tag beats “all products”; (2) then priority — higher wins; (3) then the earliest assignment. Only the winner renders on the product page, and only Active FORMs take part — a Draft or Archived FORM never renders."
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "Why this FORM wins?"
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "Winner"
+msgstr ""
+
+#. translators: 1: the rule that matched, e.g. "Category: Sunglasses", 2: priority value
+#: assets/admin/build/product-metabox.js
+#, js-format
+msgid "%1$s · priority %2$d"
+msgstr ""
+
+#: assets/admin/build/product-metabox.js
+msgid "Based on saved assignments."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Multistep wizard"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Default display mode"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "New FORMs are created with this display mode by default. Existing FORMs are unaffected."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Default step layout"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "How a multistep wizard is rendered by default."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Show customization details in the cart"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "The “Customized” badge and the link to the details on a configured cart line. Off: the line shows nothing extra — no badge, no link, and no list of selections."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Show customization details at checkout"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "The same badge and link in the checkout order summary. Turn this off for a clean summary while keeping the full detail in the cart."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Replaces the built-in “Customized” chip on a configured cart line. Leave blank to keep it. HTML is allowed, so you can use your own wording, an icon, or a styled pill — the plugin drops its own chip styling whenever you set this, so nothing fights your markup. A single FORM can override this in its own Settings tab."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "How the details are shown"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "“Popup” opens the details in a window over the page. “Inline” expands them underneath the cart line instead, with no popup — closer to a printed order summary."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Popup window"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Inline, expands in place"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Link text for the details"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "The wording on the link that shows the details. Leave blank for the built-in text — “View details” for a popup, “Show build details” / “Hide build details” for the inline layout. HTML is allowed. Note that if you set your own wording it stays the same when the details are open."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Heading above the details"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Shown at the top of the expanded details. Leave blank for the built-in “Your build”. HTML is allowed."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Columns on desktop"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "How many label-and-value pairs sit side by side on a wide screen. Narrow screens always use one column. Prices, when shown, always use one column."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "One column"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Two columns"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Label position"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "“Beside the value” puts each label and its answer on one line. “Above the value” stacks them, so each answer takes less width and two columns stay easy to read."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Beside the value"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Above the value"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Show prices in the inline details"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Off by default: the panel lists the choices only. Turn it on to add what each choice cost and a total. The popup layout always shows prices."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "The heading, column count, label position, and price options apply to the inline layout. Switch to “Inline, expands in place” above to set them."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Use WooCommerce currency format"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "When on (default), configurator prices — on the product page and in the cart breakdown — match your WooCommerce currency settings (symbol position, decimals, and separators). Turn off to set your own below."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Prices follow WooCommerce → Settings → General → Currency options. The currency symbol always comes from WooCommerce."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Currency symbol position"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "The symbol itself always comes from WooCommerce; this only changes where it sits."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Left — $99.00"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Right — 99.00$"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Left with space — $ 99.00"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Right with space — 99.00 $"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Number of decimals"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "How many decimal places configurator prices show. Set 0 for whole units only."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Decimal separator"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "The character between whole units and decimals — a dot in 12.50, a comma in 12,50."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Thousands separator"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Leave blank for no grouping. A space is allowed."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Remove all plugin data on uninstall"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "When ON, uninstalling the plugin drops its database tables and deletes its options. Default OFF (data is preserved across uninstall/reinstall cycles)."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Auto-delete unordered configurations older than (days)"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Daily background job. Configurations linked to a placed order are always preserved; only draft, in-cart, and abandoned configurations are eligible. Set to 0 to disable (default)."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Show “Powered by Blakol”"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Adds a small “Powered by Blakol” link under the FORM on product pages. Off by default."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Display"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Multistep"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Cart & Checkout"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Advanced"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Site-wide credentials, data lifecycle, and default values inherited by new FORMs. Per-FORM Settings still win for any FORM that overrides a default."
+msgstr ""
+
+#. translators: %s: comma-separated key list.
+#: assets/admin/build/settings.js
+#, js-format
+msgid "Saved — but these were rejected: %s"
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Settings saved."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "Could not save settings. Please try again."
+msgstr ""
+
+#: assets/admin/build/settings.js
+msgid "No changes"
+msgstr ""
+
+#. translators: %d: number of changed settings.
+#: assets/admin/build/settings.js
+#, js-format
+msgid "Save changes (%d)"
+msgstr ""

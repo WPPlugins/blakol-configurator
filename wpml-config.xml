@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Multilingual configuration for Blakol Configurator, read by WPML String
+    Translation, Polylang Pro (with "WPML compatibility" on) and
+    TranslatePress (for the global settings below).
+
+    A FORM's own texts (names, field labels, placeholders, help texts, option
+    labels, step titles and descriptions) live in the plugin's tables, not in
+    post meta, so <custom-fields> doesn't apply to them. The plugin registers
+    them with the translation plugin itself (src/I18n/).
+
+    The one post meta key the plugin owns, `_blakol_cfw_active`, is a flag,
+    not text, so it is not listed.
+-->
+<wpml-config>
+
+    <!--
+        Site-wide settings that contain user-facing strings.
+
+        `blakol_cfw_settings` is the plugin's one wp_options row. Only
+        the keys that hold text shoppers see are listed; switches such
+        as `remove_data_on_uninstall` are not.
+    -->
+    <admin-texts>
+        <key name="blakol_cfw_settings">
+            <key name="defaults">
+                <key name="cart_badge_html"/>
+            </key>
+            <key name="cart_summary">
+                <key name="toggle_html"/>
+                <key name="title_html"/>
+            </key>
+        </key>
+    </admin-texts>
+
+</wpml-config>

@@ -1,0 +1,212 @@
+/**
+ * Styles for the Settings page: a card around the tabs, a clearer tab bar,
+ * separated setting rows, readable labels and a save footer.
+ *
+ * Enqueued after `wp-components` and scoped under `.blakol-cfw-settings-page`.
+ * Colors follow the WordPress admin palette.
+ */
+
+.blakol-cfw-settings-page {
+	max-width: 900px;
+	margin: 16px 0 40px;
+	color: #1e1e1e;
+}
+
+/* --- Header ---------------------------------------------------------- */
+
+.blakol-cfw-settings-page > h1 {
+	margin: 0 0 4px;
+	padding: 0;
+	font-size: 23px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.blakol-cfw-settings-page > p {
+	max-width: 72ch;
+	margin: 0 0 20px;
+	color: #646970;
+	font-size: 13.5px;
+	line-height: 1.6;
+}
+
+.blakol-cfw-settings-page > .components-notice {
+	margin: 0 0 16px;
+	border-radius: 6px;
+}
+
+/* --- Card (tab bar + body live in one bordered card) ----------------- */
+
+.blakol-cfw-settings-page__tabs {
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Tab bar --------------------------------------------------------- */
+
+.blakol-cfw-settings-page__tabs .components-tab-panel__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	padding: 8px 10px 0;
+	background: #f6f7f7;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.blakol-cfw-settings-page__tabs .components-tab-panel__tabs-item {
+	position: relative;
+	height: auto;
+	margin: 0;
+	padding: 12px 16px;
+	border: 0;
+	border-radius: 7px 7px 0 0;
+	background: transparent;
+	box-shadow: none;
+	color: #50575e;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.2;
+	cursor: pointer;
+	transition:
+		background 0.12s ease,
+		color 0.12s ease,
+		box-shadow 0.12s ease;
+}
+
+/* Hide the stock active underline; a stronger one is drawn below. */
+.blakol-cfw-settings-page__tabs .components-tab-panel__tabs-item::after {
+	display: none;
+}
+
+.blakol-cfw-settings-page__tabs .components-tab-panel__tabs-item:hover {
+	background: #eceff1;
+	color: #1e1e1e;
+}
+
+.blakol-cfw-settings-page__tabs
+.components-tab-panel__tabs-item.is-active {
+	background: #fff;
+	box-shadow: inset 0 -3px 0 #2271b1;
+	color: #2271b1;
+	font-weight: 600;
+}
+
+.blakol-cfw-settings-page__tabs
+.components-tab-panel__tabs-item:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: -2px;
+}
+
+/* --- Tab body -------------------------------------------------------- */
+
+.blakol-cfw-settings-page__tab-body {
+	min-height: 220px;
+	padding: 4px 24px;
+}
+
+/*
+ * One row per setting. The controls use `__nextHasNoMarginBottom`, so this
+ * padding and border provide the spacing.
+ */
+.blakol-cfw-settings-page__tab-body > * {
+	margin: 0;
+	padding: 20px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.blakol-cfw-settings-page__tab-body > *:last-child {
+	border-bottom: 0;
+}
+
+/*
+ * Labels in sentence case instead of WordPress's small uppercase.
+ *
+ * All three label classes are needed: SelectControl uses the input-control
+ * label, TextControl, TextareaControl and RangeControl the base-control one,
+ * and ToggleControl its own. The components inject their styles at runtime,
+ * after this sheet, so the two-class selectors win on specificity.
+ */
+.blakol-cfw-settings-page__tab-body .components-base-control__label,
+.blakol-cfw-settings-page__tab-body .components-input-control__label,
+.blakol-cfw-settings-page__tab-body .components-toggle-control__label {
+	display: block;
+	margin-bottom: 6px;
+	color: #1e1e1e;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* Help text: muted, upright, with more line height. */
+.blakol-cfw-settings-page__tab-body .components-base-control__help,
+.blakol-cfw-settings-page__tab-body .components-toggle-control__help {
+	margin-top: 8px;
+	margin-bottom: 0;
+	color: #646970;
+	font-size: 12.5px;
+	font-style: normal;
+	line-height: 1.5;
+}
+
+/* Inputs never overflow the card. */
+.blakol-cfw-settings-page__tab-body .components-input-control__container,
+.blakol-cfw-settings-page__tab-body .components-text-control__input,
+.blakol-cfw-settings-page__tab-body .components-select-control__input {
+	max-width: 100%;
+}
+
+/* Toggle rows: keep the switch top-aligned with a multi-line label. */
+.blakol-cfw-settings-page__tab-body
+.components-toggle-control
+.components-flex {
+	align-items: flex-start;
+}
+
+/* Keep the notice under the "Validate" button close to it. */
+.blakol-cfw-settings-page__tab-body .components-notice {
+	margin: 12px 0 0;
+	border-radius: 6px;
+}
+
+/* Hint panels, such as the Pricing tab's WooCommerce format note. */
+.blakol-cfw-settings-page__hint {
+	margin: 0;
+	padding: 12px 14px;
+	border: 1px solid #e0e0e0;
+	border-radius: 6px;
+	background: #f6f7f7;
+	color: #50575e;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+/* --- Footer / Save --------------------------------------------------- */
+
+.blakol-cfw-settings-page__footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 12px;
+	margin-top: 20px;
+	padding: 16px 20px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.blakol-cfw-settings-page__footer .components-button.is-primary {
+	min-height: 40px;
+	padding: 0 22px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* Spinner inside a button shouldn't crowd its label. */
+.blakol-cfw-settings-page .components-button .components-spinner {
+	margin: 0 8px 0 0;
+}
